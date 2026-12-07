@@ -29,12 +29,8 @@
 
   <script>
     (function () {
-      const saved = localStorage.getItem("portfolio_theme");
-      if (saved === "light") {
-        document.documentElement.classList.remove("dark");
-      } else {
-        document.documentElement.classList.add("dark");
-      }
+      document.documentElement.classList.add("dark");
+      localStorage.removeItem("portfolio_theme");
     })();
   </script>
 
@@ -69,7 +65,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="/static/css/custom.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#090E1A] dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 transition-colors duration-300">
+<body class="bg-[#090E1A] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
   <div id="root">
     <div class="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#090E1A] text-slate-200">
       <div class="w-10 h-10 rounded-xl border-2 border-sky-400 border-t-transparent animate-spin"></div>

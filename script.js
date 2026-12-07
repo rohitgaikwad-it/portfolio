@@ -7,32 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   /* ==========================================================================
-     1. Theme Switcher (Dark / Light Mode) with LocalStorage
+     1. Fixed Dark Theme
      ========================================================================== */
-  const themeToggle = document.getElementById('themeToggle');
   const rootHtml = document.documentElement;
-  
-  // Check stored theme or system preference
-  const savedTheme = localStorage.getItem('rg_portfolio_theme');
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
-  if (savedTheme) {
-    rootHtml.setAttribute('data-theme', savedTheme);
-  } else if (!systemPrefersDark) {
-    rootHtml.setAttribute('data-theme', 'light');
-  }
-
-  function toggleTheme() {
-    const currentTheme = rootHtml.getAttribute('data-theme') || 'dark';
-    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    rootHtml.setAttribute('data-theme', nextTheme);
-    localStorage.setItem('rg_portfolio_theme', nextTheme);
-    showToast(`Switched to ${nextTheme === 'dark' ? 'Dark' : 'Light'} theme`);
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', toggleTheme);
-  }
+  rootHtml.setAttribute('data-theme', 'dark');
+  localStorage.removeItem('rg_portfolio_theme');
 
 
   /* ==========================================================================

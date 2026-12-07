@@ -15,9 +15,7 @@ import { AdminDashboard } from "./components/AdminDashboard.js";
 import { useScrollReveal, ScrollEnhancements } from "./effects.js";
 
 function App() {
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains("dark")
-  );
+  const dark = true;
   const [portfolio, setPortfolio] = useState(null);
   const [farmData, setFarmData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -64,18 +62,6 @@ function App() {
 
   useScrollReveal([portfolio, loading]);
 
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    if (next) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("portfolio_theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("portfolio_theme", "light");
-    }
-  };
-
   if (loading) {
     return html`
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -115,8 +101,6 @@ function App() {
     <div className="min-h-screen flex flex-col">
       <${ScrollEnhancements} />
       <${Navbar}
-        dark=${dark}
-        onToggleTheme=${toggleTheme}
         isAdmin=${isAdmin}
         onOpenAdmin=${() => setAdminOpen(true)}
       />

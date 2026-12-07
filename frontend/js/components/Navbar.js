@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-export function Navbar({ dark, onToggleTheme, isAdmin, onOpenAdmin }) {
+export function Navbar({ isAdmin, onOpenAdmin }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return html`
@@ -46,15 +46,6 @@ export function Navbar({ dark, onToggleTheme, isAdmin, onOpenAdmin }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick=${onToggleTheme}
-            aria-label="Toggle color theme"
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:border-sky-500/50 hover:text-sky-500 transition-colors"
-          >
-            <${Icon} name=${dark ? "sun" : "moon"} className="w-4 h-4" />
-          </button>
-
           <button
             type="button"
             onClick=${onOpenAdmin}
