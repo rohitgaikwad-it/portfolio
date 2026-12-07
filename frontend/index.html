@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Gaikwad | Data Analyst Portfolio — Python, SQL, Excel & Power BI</title>
+  <meta
+    name="description"
+    content="Portfolio of Rohit Gaikwad — Data Analyst, Python Developer, and Power BI Developer from Maharashtra, India. Explore data analytics projects, BI dashboards, internship experience, certifications, and resume."
+  />
+  <meta
+    name="keywords"
+    content="Rohit Gaikwad, Data Analyst, Python Developer, Power BI Developer, SQL, MySQL, Excel, Data Visualization, Portfolio, Knowletive Services"
+  />
+  <meta name="author" content="Rohit Gaikwad" />
+  <meta property="og:title" content="Rohit Gaikwad | Data Analyst Portfolio" />
+  <meta
+    property="og:description"
+    content="Turning Data Into Meaningful Insights — Python, SQL, Advanced Excel, and Power BI Analytics Portfolio."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem("portfolio_theme");
+      if (saved === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+          colors: {
+            surface: {
+              dark: "#090E1A",
+              card: "#111827",
+              elevated: "#1A2333",
+            },
+            accent: {
+              cyan: "#0EA5E9",
+              emerald: "#10B981",
+              indigo: "#6366F1",
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090E1A] dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 transition-colors duration-300">
+  <div id="root">
+    <div class="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#090E1A] text-slate-200">
+      <div class="w-10 h-10 rounded-xl border-2 border-sky-400 border-t-transparent animate-spin"></div>
+      <p class="text-sm font-mono tracking-wide text-slate-400">Loading Analytics Portfolio...</p>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

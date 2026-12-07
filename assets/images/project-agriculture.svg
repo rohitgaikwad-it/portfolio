@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="agriHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cardGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="agriArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="#0B1329"/>
+
+  <!-- Top Ribbon -->
+  <rect width="800" height="46" fill="url(#agriHeaderGrad)"/>
+  <circle cx="24" cy="23" r="10" fill="#22C55E"/>
+  <text x="24" y="27" font-family="sans-serif" font-weight="900" font-size="11" fill="#052E16" text-anchor="middle">🌱</text>
+  <text x="44" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Agri-Analytics &amp; Regional Crop Yield Intelligence</text>
+  <rect x="580" y="12" width="95" height="22" rx="4" fill="#334155"/>
+  <text x="627" y="27" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8" text-anchor="middle">Season: Kharif</text>
+  <rect x="685" y="12" width="95" height="22" rx="4" fill="#334155"/>
+  <text x="732" y="27" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8" text-anchor="middle">Zone: Multi-State</text>
+
+  <!-- 4 KPIs -->
+  <g transform="translate(20, 60)">
+    <rect width="175" height="80" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">TOTAL PRODUCTION</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#F8FAFC">4.82M MT</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#22C55E">↑ +7.4% vs 5-Yr Avg</text>
+    <circle cx="150" cy="40" r="14" fill="#22C55E" fill-opacity="0.2"/>
+    <text x="150" y="44" font-family="sans-serif" font-size="12" fill="#22C55E" text-anchor="middle">🌾</text>
+  </g>
+
+  <g transform="translate(210, 60)">
+    <rect width="175" height="80" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">AVG YIELD / HECTARE</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#4ADE80">3.24 MT/Ha</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#10B981">Optimal Moisture: 68%</text>
+    <circle cx="150" cy="40" r="14" fill="#10B981" fill-opacity="0.2"/>
+    <text x="150" y="44" font-family="sans-serif" font-size="12" fill="#10B981" text-anchor="middle">🚜</text>
+  </g>
+
+  <g transform="translate(400, 60)">
+    <rect width="175" height="80" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">IRRIGATION EFFICIENCY</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#38BDF8">78.6%</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#38BDF8">Drip Zones: +24% Yield</text>
+    <circle cx="150" cy="40" r="14" fill="#38BDF8" fill-opacity="0.2"/>
+    <text x="150" y="44" font-family="sans-serif" font-size="12" fill="#38BDF8" text-anchor="middle">💧</text>
+  </g>
+
+  <g transform="translate(590, 60)">
+    <rect width="190" height="80" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">DROUGHT RISK INDEX</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#F59E0B">Low - Mod</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#10B981">Reservoir Storage: 82%</text>
+    <circle cx="160" cy="40" r="14" fill="#F59E0B" fill-opacity="0.2"/>
+    <text x="160" y="44" font-family="sans-serif" font-size="12" fill="#F59E0B" text-anchor="middle">☀️</text>
+  </g>
+
+  <!-- Crop Production Comparison Bar Chart -->
+  <g transform="translate(20, 155)">
+    <rect width="470" height="195" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Major Crop Yield vs Water Consumption Ratio</text>
+    <text x="18" y="38" font-family="sans-serif" font-size="9" fill="#94A3B8">Comparison of metric tonnes harvested per 1,000 m³ water applied</text>
+
+    <!-- Crop Bars -->
+    <g transform="translate(18, 55)">
+      <text x="0" y="15" font-family="sans-serif" font-size="10" fill="#CBD5E1">Wheat</text>
+      <rect x="80" y="5" width="240" height="13" rx="3" fill="#22C55E"/>
+      <text x="330" y="15" font-family="sans-serif" font-size="10" font-weight="700" fill="#4ADE80">4.1 MT/Ha</text>
+
+      <text x="0" y="45" font-family="sans-serif" font-size="10" fill="#CBD5E1">Rice / Paddy</text>
+      <rect x="80" y="35" width="200" height="13" rx="3" fill="#22C55E"/>
+      <text x="290" y="45" font-family="sans-serif" font-size="10" font-weight="700" fill="#4ADE80">3.4 MT/Ha</text>
+
+      <text x="0" y="75" font-family="sans-serif" font-size="10" fill="#CBD5E1">Cotton</text>
+      <rect x="80" y="65" width="140" height="13" rx="3" fill="#38BDF8"/>
+      <text x="230" y="75" font-family="sans-serif" font-size="10" font-weight="700" fill="#38BDF8">2.2 MT/Ha</text>
+
+      <text x="0" y="105" font-family="sans-serif" font-size="10" fill="#CBD5E1">Sugarcane</text>
+      <rect x="80" y="95" width="310" height="13" rx="3" fill="#F59E0B"/>
+      <text x="400" y="105" font-family="sans-serif" font-size="10" font-weight="700" fill="#F59E0B">68 MT/Ha</text>
+    </g>
+  </g>
+
+  <!-- Regional Distribution Donut -->
+  <g transform="translate(505, 155)">
+    <rect width="275" height="195" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Regional Share (Production)</text>
+
+    <g transform="translate(85, 110)">
+      <circle cx="0" cy="0" r="48" fill="none" stroke="#1E293B" stroke-width="20"/>
+      <!-- North: 42% -->
+      <circle cx="0" cy="0" r="48" fill="none" stroke="#22C55E" stroke-width="18" stroke-dasharray="126 301" stroke-dashoffset="0"/>
+      <!-- West: 28% -->
+      <circle cx="0" cy="0" r="48" fill="none" stroke="#38BDF8" stroke-width="18" stroke-dasharray="84 301" stroke-dashoffset="-126"/>
+      <!-- Central: 18% -->
+      <circle cx="0" cy="0" r="48" fill="none" stroke="#F59E0B" stroke-width="18" stroke-dasharray="54 301" stroke-dashoffset="-210"/>
+      <!-- South: 12% -->
+      <circle cx="0" cy="0" r="48" fill="none" stroke="#8B5CF6" stroke-width="18" stroke-dasharray="36 301" stroke-dashoffset="-264"/>
+      <text x="0" y="4" font-family="sans-serif" font-size="14" font-weight="800" fill="#F8FAFC" text-anchor="middle">4.8M</text>
+    </g>
+
+    <g transform="translate(160, 60)" font-family="sans-serif" font-size="9" fill="#CBD5E1">
+      <circle cx="6" cy="6" r="4" fill="#22C55E"/><text x="16" y="9">North Zone: 42%</text>
+      <circle cx="6" cy="30" r="4" fill="#38BDF8"/><text x="16" y="33">West Zone: 28%</text>
+      <circle cx="6" cy="54" r="4" fill="#F59E0B"/><text x="16" y="57">Central: 18%</text>
+      <circle cx="6" cy="78" r="4" fill="#8B5CF6"/><text x="16" y="81">South: 12%</text>
+    </g>
+  </g>
+
+  <!-- Rainfall Correlation Trend -->
+  <g transform="translate(20, 360)">
+    <rect width="760" height="120" rx="10" fill="url(#cardGrad4)" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Precipitation Index (mm) vs Crop Yield Per Hectare Correlation</text>
+
+    <path d="M 50 90 L 120 70 L 190 75 L 260 50 L 330 65 L 400 40 L 470 55 L 540 45 L 610 60 L 680 40 L 710 42 L 710 100 L 50 100 Z" fill="url(#agriArea)"/>
+    <path d="M 50 90 L 120 70 L 190 75 L 260 50 L 330 65 L 400 40 L 470 55 L 540 45 L 610 60 L 680 40 L 710 42" fill="none" stroke="#22C55E" stroke-width="3"/>
+    <path d="M 50 80 L 120 65 L 190 85 L 260 60 L 330 55 L 400 50 L 470 45 L 540 60 L 610 50 L 680 52 L 710 48" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <g font-family="sans-serif" font-size="9" fill="#64748B" transform="translate(0, 108)">
+      <text x="50" text-anchor="middle">Jun</text>
+      <text x="120" text-anchor="middle">Jul</text>
+      <text x="190" text-anchor="middle">Aug</text>
+      <text x="260" text-anchor="middle">Sep</text>
+      <text x="330" text-anchor="middle">Oct</text>
+      <text x="400" text-anchor="middle">Nov</text>
+      <text x="470" text-anchor="middle">Dec</text>
+      <text x="540" text-anchor="middle">Jan</text>
+      <text x="610" text-anchor="middle">Feb</text>
+      <text x="680" text-anchor="middle">Mar</text>
+    </g>
+  </g>
+</svg>

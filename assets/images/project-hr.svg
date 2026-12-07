@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hrHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="800" height="500" fill="#0B1329"/>
+
+  <!-- Top Power BI Ribbon / Title Bar -->
+  <rect width="800" height="46" fill="url(#hrHeaderGrad)"/>
+  <circle cx="24" cy="23" r="10" fill="#F59E0B"/>
+  <text x="24" y="27" font-family="sans-serif" font-weight="900" font-size="11" fill="#0F172A" text-anchor="middle">BI</text>
+  <text x="44" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">HR Workforce Analytics &amp; Attendance Dashboard</text>
+  <rect x="580" y="12" width="95" height="22" rx="4" fill="#334155"/>
+  <text x="627" y="27" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8" text-anchor="middle">Dept: All</text>
+  <rect x="685" y="12" width="95" height="22" rx="4" fill="#334155"/>
+  <text x="732" y="27" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#94A3B8" text-anchor="middle">FY 2024</text>
+
+  <!-- 4 KPI Cards across top -->
+  <!-- KPI 1: Total Employees -->
+  <g transform="translate(20, 60)">
+    <rect width="175" height="80" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">TOTAL WORKFORCE</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#F8FAFC">1,420</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#10B981">↑ +4.2% YoY</text>
+    <circle cx="150" cy="40" r="14" fill="#0284C7" fill-opacity="0.2"/>
+    <text x="150" y="44" font-family="sans-serif" font-size="12" fill="#38BDF8" text-anchor="middle">👥</text>
+  </g>
+
+  <!-- KPI 2: Overall Attendance -->
+  <g transform="translate(210, 60)">
+    <rect width="175" height="80" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">AVG ATTENDANCE RATE</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#38BDF8">94.8%</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#10B981">Target: &gt;92% (Met)</text>
+    <circle cx="150" cy="40" r="14" fill="#10B981" fill-opacity="0.2"/>
+    <text x="150" y="44" font-family="sans-serif" font-size="12" fill="#10B981" text-anchor="middle">✓</text>
+  </g>
+
+  <!-- KPI 3: Overtime Hours -->
+  <g transform="translate(400, 60)">
+    <rect width="175" height="80" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">OVERTIME HOURS (MTD)</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#F59E0B">3,840 hrs</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#F43F5E">↑ 12% over budget</text>
+    <circle cx="150" cy="40" r="14" fill="#F59E0B" fill-opacity="0.2"/>
+    <text x="150" y="44" font-family="sans-serif" font-size="12" fill="#F59E0B" text-anchor="middle">⏱</text>
+  </g>
+
+  <!-- KPI 4: Attrition Risk -->
+  <g transform="translate(590, 60)">
+    <rect width="190" height="80" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="24" font-family="sans-serif" font-size="11" font-weight="600" fill="#94A3B8">ATTRITION RISK INDEX</text>
+    <text x="14" y="54" font-family="sans-serif" font-size="24" font-weight="800" fill="#EC4899">8.4%</text>
+    <text x="14" y="70" font-family="sans-serif" font-size="10" font-weight="600" fill="#10B981">↓ -1.5% vs Prev Quarter</text>
+    <circle cx="160" cy="40" r="14" fill="#EC4899" fill-opacity="0.2"/>
+    <text x="160" y="44" font-family="sans-serif" font-size="12" fill="#EC4899" text-anchor="middle">📉</text>
+  </g>
+
+  <!-- Chart 1: Department Attendance & Performance (Bar Chart) -->
+  <g transform="translate(20, 155)">
+    <rect width="455" height="195" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Department Attendance vs Productivity Score</text>
+    <text x="18" y="38" font-family="sans-serif" font-size="9" fill="#94A3B8">Comparative analysis across core business units</text>
+    
+    <!-- Bars -->
+    <!-- Engineering -->
+    <text x="18" y="70" font-family="sans-serif" font-size="10" fill="#CBD5E1">Engineering</text>
+    <rect x="95" y="60" width="220" height="14" rx="3" fill="url(#cyanGrad)"/>
+    <rect x="320" y="60" width="90" height="14" rx="3" fill="#6366F1"/>
+    <text x="415" y="71" font-family="sans-serif" font-size="10" font-weight="700" fill="#38BDF8">96%</text>
+
+    <!-- Operations -->
+    <text x="18" y="102" font-family="sans-serif" font-size="10" fill="#CBD5E1">Operations</text>
+    <rect x="95" y="92" width="200" height="14" rx="3" fill="url(#cyanGrad)"/>
+    <rect x="300" y="92" width="75" height="14" rx="3" fill="#6366F1"/>
+    <text x="380" y="103" font-family="sans-serif" font-size="10" font-weight="700" fill="#38BDF8">92%</text>
+
+    <!-- Sales -->
+    <text x="18" y="134" font-family="sans-serif" font-size="10" fill="#CBD5E1">Sales &amp; Mktg</text>
+    <rect x="95" y="124" width="210" height="14" rx="3" fill="url(#cyanGrad)"/>
+    <rect x="310" y="124" width="85" height="14" rx="3" fill="#6366F1"/>
+    <text x="400" y="135" font-family="sans-serif" font-size="10" font-weight="700" fill="#38BDF8">94%</text>
+
+    <!-- HR & Admin -->
+    <text x="18" y="166" font-family="sans-serif" font-size="10" fill="#CBD5E1">HR &amp; Admin</text>
+    <rect x="95" y="156" width="230" height="14" rx="3" fill="url(#cyanGrad)"/>
+    <rect x="330" y="156" width="60" height="14" rx="3" fill="#6366F1"/>
+    <text x="395" y="167" font-family="sans-serif" font-size="10" font-weight="700" fill="#38BDF8">97%</text>
+
+    <!-- Legend -->
+    <rect x="250" y="182" width="8" height="8" rx="2" fill="#38BDF8"/>
+    <text x="264" y="189" font-family="sans-serif" font-size="9" fill="#94A3B8">Attendance %</text>
+    <rect x="340" y="182" width="8" height="8" rx="2" fill="#6366F1"/>
+    <text x="354" y="189" font-family="sans-serif" font-size="9" fill="#94A3B8">Performance Index</text>
+  </g>
+
+  <!-- Chart 2: Shift Distribution Donut Chart -->
+  <g transform="translate(490, 155)">
+    <rect width="290" height="195" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="24" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Shift Workforce Split</text>
+    
+    <!-- Donut representation -->
+    <g transform="translate(100, 110)">
+      <circle cx="0" cy="0" r="55" fill="none" stroke="#1E293B" stroke-width="24"/>
+      <!-- Morning Shift: 60% -->
+      <circle cx="0" cy="0" r="55" fill="none" stroke="#38BDF8" stroke-width="22" stroke-dasharray="207 345" stroke-dashoffset="0"/>
+      <!-- Afternoon Shift: 25% -->
+      <circle cx="0" cy="0" r="55" fill="none" stroke="#F59E0B" stroke-width="22" stroke-dasharray="86 345" stroke-dashoffset="-207"/>
+      <!-- Night Shift: 15% -->
+      <circle cx="0" cy="0" r="55" fill="none" stroke="#8B5CF6" stroke-width="22" stroke-dasharray="52 345" stroke-dashoffset="-293"/>
+      <text x="0" y="-3" font-family="sans-serif" font-size="16" font-weight="800" fill="#F8FAFC" text-anchor="middle">1,420</text>
+      <text x="0" y="12" font-family="sans-serif" font-size="9" fill="#94A3B8" text-anchor="middle">Total Staff</text>
+    </g>
+
+    <g transform="translate(180, 65)">
+      <circle cx="6" cy="6" r="4" fill="#38BDF8"/>
+      <text x="16" y="9" font-family="sans-serif" font-size="10" fill="#CBD5E1">Morning: 60%</text>
+
+      <circle cx="6" cy="34" r="4" fill="#F59E0B"/>
+      <text x="16" y="37" font-family="sans-serif" font-size="10" fill="#CBD5E1">Evening: 25%</text>
+
+      <circle cx="6" cy="62" r="4" fill="#8B5CF6"/>
+      <text x="16" y="65" font-family="sans-serif" font-size="10" fill="#CBD5E1">Night: 15%</text>
+    </g>
+  </g>
+
+  <!-- Chart 3: Monthly Working Hours & Overtime Trend (Bottom Line Chart) -->
+  <g transform="translate(20, 360)">
+    <rect width="760" height="120" rx="10" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+    <text x="18" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Overtime Hours vs Working Days Timeline (Jan - Dec)</text>
+    
+    <!-- Area & Line Graph -->
+    <path d="M 50 90 L 110 75 L 170 82 L 230 60 L 290 68 L 350 48 L 410 52 L 470 42 L 530 65 L 590 58 L 650 40 L 710 45 L 710 95 L 50 95 Z" fill="url(#areaGrad)"/>
+    <path d="M 50 90 L 110 75 L 170 82 L 230 60 L 290 68 L 350 48 L 410 52 L 470 42 L 530 65 L 590 58 L 650 40 L 710 45" fill="none" stroke="#38BDF8" stroke-width="3"/>
+
+    <!-- Overtime secondary dashed line -->
+    <path d="M 50 85 L 110 80 L 170 70 L 230 75 L 290 55 L 350 50 L 410 65 L 470 58 L 530 52 L 590 62 L 650 48 L 710 50" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- X Axis Months -->
+    <g font-family="sans-serif" font-size="9" fill="#64748B" transform="translate(0, 108)">
+      <text x="50" text-anchor="middle">Jan</text>
+      <text x="110" text-anchor="middle">Feb</text>
+      <text x="170" text-anchor="middle">Mar</text>
+      <text x="230" text-anchor="middle">Apr</text>
+      <text x="290" text-anchor="middle">May</text>
+      <text x="350" text-anchor="middle">Jun</text>
+      <text x="410" text-anchor="middle">Jul</text>
+      <text x="470" text-anchor="middle">Aug</text>
+      <text x="530" text-anchor="middle">Sep</text>
+      <text x="590" text-anchor="middle">Oct</text>
+      <text x="650" text-anchor="middle">Nov</text>
+      <text x="710" text-anchor="middle">Dec</text>
+    </g>
+
+    <circle cx="350" cy="48" r="4" fill="#38BDF8"/>
+    <circle cx="650" cy="40" r="4" fill="#F59E0B"/>
+    <text x="650" y="32" font-family="sans-serif" font-size="9" font-weight="700" fill="#F59E0B" text-anchor="middle">Peak OT</text>
+  </g>
+</svg>
