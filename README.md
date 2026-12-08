@@ -5,7 +5,6 @@ A full-stack, database-driven Data Analyst portfolio built with **React 18 + Tai
 ## Included Assets & Certificates
 All uploaded certificates, resume, and the Farm Dashboard Excel dataset are bundled in `uploads/`:
 - `uploads/certificates/knowletive-internship-certificate.jpg` — Knowletive Services Internship Certificate
-- `uploads/certificates/knowletive-internship-offer-letter.png` — Knowletive Services Internship Offer Letter
 - `uploads/certificates/tcs-ion-ai-foundation.jpg` — TCS iON Career Edge AI Foundation
 - `uploads/certificates/tech-expo-2026.jpg` — TECH EXPO-2026 Project Competition Certificate
 - `uploads/certificates/icete-2026-conference.jpg` — ICETE 2026 Conference Paper Certificate

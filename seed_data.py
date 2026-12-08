@@ -236,20 +236,6 @@ CERTIFICATIONS_SEED = [
         "display_order": 1,
     },
     {
-        "title": "Internship Offer Letter – Knowletive Services",
-        "issuer": "Knowletive Services",
-        "issue_date": "9 Aug 2026 (4 Months)",
-        "credential_id": "",
-        "description": (
-            "Official Data Analytics / Data Science Internship Offer Letter from Knowletive Services "
-            "outlining roles in AI application development, data analysis, and decision-making support."
-        ),
-        "file_url": "/uploads/certificates/knowletive-internship-offer-letter.png",
-        "file_type": "image",
-        "category": "Offer Letter",
-        "display_order": 2,
-    },
-    {
         "title": "AI Foundation – TCS iON Career Edge",
         "issuer": "Tata Consultancy Services (TCS iON)",
         "issue_date": "19 Sep 2026 – 15 Oct 2026",
@@ -261,7 +247,7 @@ CERTIFICATIONS_SEED = [
         "file_url": "/uploads/certificates/tcs-ion-ai-foundation.jpg",
         "file_type": "image",
         "category": "Certification",
-        "display_order": 3,
+        "display_order": 2,
     },
     {
         "title": "5th National Level Project Competition – TECH EXPO-2026",
@@ -275,7 +261,7 @@ CERTIFICATIONS_SEED = [
         "file_url": "/uploads/certificates/tech-expo-2026.jpg",
         "file_type": "image",
         "category": "Competition",
-        "display_order": 4,
+        "display_order": 3,
     },
     {
         "title": "International Conference Paper Presentation – ICETE 2026",
@@ -289,6 +275,6 @@ CERTIFICATIONS_SEED = [
         "file_url": "/uploads/certificates/icete-2026-conference.jpg",
         "file_type": "image",
         "category": "Conference",
-        "display_order": 5,
+        "display_order": 4,
     },
 ]
