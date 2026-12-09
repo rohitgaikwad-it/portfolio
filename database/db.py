@@ -148,6 +148,7 @@ class DatabaseManager:
                 title VARCHAR(200) NOT NULL,
                 category VARCHAR(100) NOT NULL,
                 image_url VARCHAR(500) NOT NULL,
+                gallery_images_json TEXT NOT NULL,
                 description TEXT NOT NULL,
                 business_problem TEXT NOT NULL,
                 objectives_json TEXT NOT NULL,
@@ -219,6 +220,7 @@ class DatabaseManager:
                 cur.execute(stmt)
 
         self._ensure_column("projects", "linkedin_url", "VARCHAR(500) DEFAULT ''")
+        self._ensure_column("projects", "gallery_images_json", "TEXT")
         self._ensure_column("certifications", "linkedin_url", "VARCHAR(500) DEFAULT ''")
         self._ensure_column("certifications", "github_url", "VARCHAR(500) DEFAULT ''")
 
@@ -284,16 +286,17 @@ class DatabaseManager:
                 self.execute(
                     """
                     INSERT INTO projects (
-                        title, category, image_url, description, business_problem,
+                        title, category, image_url, gallery_images_json, description, business_problem,
                         objectives_json, technologies_json, key_features_json,
                         insights_outcomes_json, github_url, linkedin_url, live_url,
                         has_interactive_chart, display_order
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         p["title"],
                         p["category"],
                         p["image_url"],
+                        json.dumps(p.get("gallery_images") or [p["image_url"]]),
                         p["description"],
                         p["business_problem"],
                         json.dumps(p["objectives"]),

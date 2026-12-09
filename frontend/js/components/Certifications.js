@@ -129,7 +129,7 @@ export function Certifications({ certifications }) {
                     </p>
                   </div>
 
-                  ${(cert.file_url || cert.linkedin_url || cert.github_url) &&
+                  ${(cert.file_url || cert.linkedin_url) &&
                   html`
                     <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                       ${cert.file_url &&
@@ -155,33 +155,18 @@ export function Certifications({ certifications }) {
                         </div>
                       `}
 
-                      ${(cert.linkedin_url || cert.github_url) &&
+                      ${cert.linkedin_url &&
                       html`
                         <div className="flex flex-wrap items-center gap-2">
-                          ${cert.linkedin_url &&
-                          html`
-                            <a
-                              href=${cert.linkedin_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-semibold hover:bg-blue-500/20 transition-colors"
-                            >
-                              <${Icon} name="linkedin" className="w-3.5 h-3.5" />
-                              <span>LinkedIn</span>
-                            </a>
-                          `}
-                          ${cert.github_url &&
-                          html`
-                            <a
-                              href=${cert.github_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-sky-500 transition-colors"
-                            >
-                              <${Icon} name="github" className="w-3.5 h-3.5" />
-                              <span>GitHub</span>
-                            </a>
-                          `}
+                          <a
+                            href=${cert.linkedin_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-semibold hover:bg-blue-500/20 transition-colors"
+                          >
+                            <${Icon} name="linkedin" className="w-3.5 h-3.5" />
+                            <span>LinkedIn</span>
+                          </a>
                         </div>
                       `}
                     </div>
@@ -222,18 +207,6 @@ export function Certifications({ certifications }) {
                   >
                     <${Icon} name="linkedin" className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
-                  </a>
-                `}
-                ${previewCert.github_url &&
-                html`
-                  <a
-                    href=${previewCert.github_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-sky-500"
-                  >
-                    <${Icon} name="github" className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
                   </a>
                 `}
                 <a

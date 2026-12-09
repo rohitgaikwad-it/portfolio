@@ -71,7 +71,7 @@ PROJECTS_SEED = [
             "Delivered a reusable analytical workflow from raw ingestion to executive BI exploration."
         ],
         "github_url": "https://github.com/rohitgaikwad-it",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 1,
@@ -109,7 +109,7 @@ PROJECTS_SEED = [
             "Streamlined recurring research workflows across Excel and CSV pipelines."
         ],
         "github_url": "https://github.com/rohitgaikwad-it",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 2,
@@ -146,7 +146,7 @@ PROJECTS_SEED = [
             "Tracked operational execution across 277 Completed, 36 Pending, 18 In Progress, and 14 Delayed activities alongside avg temperature (24.93 °C) and humidity (67.5%)."
         ],
         "github_url": "https://github.com/rohitgaikwad-it/Farm-Dashboard",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 1,
         "display_order": 3,
@@ -154,10 +154,15 @@ PROJECTS_SEED = [
     {
         "title": "HR Analytics – Employee Attendance Analysis",
         "category": "HR Analytics",
-        "image_url": "/uploads/projects/hr-attendance.png",
+        "image_url": "/uploads/projects/hr-analytics-dashboard.png",
+        "gallery_images": [
+            "/uploads/projects/hr-analytics-dashboard.png",
+            "/uploads/projects/hr-attendance-operations.png",
+            "/uploads/projects/hr-leave-workforce.png",
+        ],
         "description": (
-            "Analyzed employee attendance data to understand attendance patterns, employee presence, "
-            "and missing login/logout records."
+            "Analyzed employee attendance data across 250 employees to evaluate attendance rates, "
+            "login/logout patterns, shift punctuality, leave approvals, and missing attendance records."
         ),
         "business_problem": (
             "Raw employee attendance logs frequently contain missing login or logout timestamps and inconsistent "
@@ -184,7 +189,7 @@ PROJECTS_SEED = [
             "Provided HR stakeholders with clear Power BI KPI views for attendance monitoring."
         ],
         "github_url": "https://github.com/rohitgaikwad-it/HR-Analytics-",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 4,
@@ -192,7 +197,11 @@ PROJECTS_SEED = [
     {
         "title": "UPI Transaction Analytics",
         "category": "FinTech & Digital Payments",
-        "image_url": "/assets/images/project-upi.svg",
+        "image_url": "/uploads/projects/upi-executive-overview.png",
+        "gallery_images": [
+            "/uploads/projects/upi-executive-overview.png",
+            "/uploads/projects/upi-detailed-insights.png",
+        ],
         "description": (
             "Analyzed 10,000 UPI transactions (2023–2025) to evaluate transaction volume, payment values, "
             "status reliability, merchant category distribution, and monthly/yearly trends."
@@ -221,7 +230,7 @@ PROJECTS_SEED = [
             "Delivered a reusable end-to-end Python, SQL, and Power BI analytics pipeline."
         ],
         "github_url": "https://github.com/rohitgaikwad-it/UPI-Transaction-Analytics",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 5,
@@ -229,7 +238,11 @@ PROJECTS_SEED = [
     {
         "title": "E-commerce Sales Analysis",
         "category": "Retail & E-Commerce",
-        "image_url": "/assets/images/project-ecommerce.svg",
+        "image_url": "/uploads/projects/ecommerce-sales-dashboard.png",
+        "gallery_images": [
+            "/uploads/projects/ecommerce-sales-dashboard.png",
+            "/uploads/projects/ecommerce-performance-trends.png",
+        ],
         "description": (
             "Analyzed e-commerce sales, revenue, profitability, top-performing products, and regional customer "
             "purchasing patterns through Power BI and an automated Python HTML dashboard."
@@ -257,7 +270,7 @@ PROJECTS_SEED = [
             "Highlighted top revenue-generating product categories and seasonal sales patterns."
         ],
         "github_url": "https://github.com/rohitgaikwad-it/E-Commerce-Sale-Analysis",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 6,
@@ -265,7 +278,11 @@ PROJECTS_SEED = [
     {
         "title": "Agriculture Data Analytics",
         "category": "Agritech & Analytics",
-        "image_url": "/assets/images/project-agriculture.svg",
+        "image_url": "/uploads/projects/agriculture-executive-summary.png",
+        "gallery_images": [
+            "/uploads/projects/agriculture-executive-summary.png",
+            "/uploads/projects/agriculture-performance-insights.png",
+        ],
         "description": (
             "Analyzed crop production, cultivated area, farming cost structure, and state/district performance "
             "using a Power BI Star Schema semantic model and custom DAX measures."
@@ -292,10 +309,51 @@ PROJECTS_SEED = [
             "Delivered a documented Power BI report and Agriculture Insights Report PDF."
         ],
         "github_url": "https://github.com/rohitgaikwad-it/Agriculture-Project-",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 7,
+    },
+    {
+        "title": "Farm A, B & C – Comparative Agriculture Analytics",
+        "category": "Power BI & Analytics",
+        "image_url": "/uploads/projects/farm-abc-overview.png",
+        "gallery_images": [
+            "/uploads/projects/farm-abc-overview.png",
+            "/uploads/projects/farm-abc-krishimitra-ai.png",
+        ],
+        "description": (
+            "Built an interactive Power BI & KrishiMitra AI dashboard comparing Farm A (Pune), "
+            "Farm B (Nashik), and Farm C (Satara) across harvest yield, crop distribution, soil pH/EC, "
+            "water and energy consumption, and operational task health."
+        ),
+        "business_problem": (
+            "Multi-location farm managers lack unified cross-farm visibility into harvest output, "
+            "soil pH/EC balance, irrigation water consumption, and delayed field activities."
+        ),
+        "objectives": [
+            "Compare performance across Farm A (Pune), Farm B (Nashik), and Farm C (Satara) using 345 activity records.",
+            "Track crop-wise yield and +12% projected output across Lettuce, Spinach, Cucumber, and Tomato.",
+            "Monitor soil pH (6.08 avg), EC (1.42), moisture/humidity (67.5%), water usage (170.1 kL), and task completion (80.29%)."
+        ],
+        "technologies": ["Power BI", "DAX", "Power Query", "Python", "Excel"],
+        "key_features": [
+            "Two-page Power BI suite: Agriculture Overview & KrishiMitra AI Analytics.",
+            "Comparative Maharashtra farm hotspot map (Pune, Nashik, Satara).",
+            "Soil health summary (pH, EC, nutrients) and moisture gauge.",
+            "Actual vs. +12% projected crop yield forecasting.",
+            "Activity status breakdown (277 Completed, 36 Pending, 18 In Progress, 14 Delayed)."
+        ],
+        "insights_outcomes": [
+            "Tracked 9,121 kg total yield across 3 farms with Lettuce (3,104 kg, 34.03%) and Spinach (2,614 kg, 28.66%) leading output.",
+            "Monitored 170.1 kL total water usage, 24.93 °C average temperature, and an 88/100 AI Health Score.",
+            "Surfaced 14 delayed and 36 pending tasks alongside vendor water-per-kg efficiency metrics."
+        ],
+        "github_url": "https://github.com/rohitgaikwad-it/Farm-Dashboard",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/projects/",
+        "live_url": "",
+        "has_interactive_chart": 1,
+        "display_order": 8,
     },
 ]
 
@@ -344,8 +402,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/knowletive-internship-certificate.jpg",
         "file_type": "image",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
-        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/knowletive-internship-certificate.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/certifications/",
+        "github_url": "",
         "category": "Internship Certificate",
         "display_order": 1,
     },
@@ -360,8 +418,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/tcs-ion-ai-foundation.jpg",
         "file_type": "image",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
-        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/tcs-ion-ai-foundation.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/certifications/",
+        "github_url": "",
         "category": "Certification",
         "display_order": 2,
     },
@@ -376,8 +434,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/tech-expo-2026.jpg",
         "file_type": "image",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
-        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/tech-expo-2026.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/certifications/",
+        "github_url": "",
         "category": "Competition",
         "display_order": 3,
     },
@@ -392,8 +450,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/icete-2026-conference.jpg",
         "file_type": "image",
-        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
-        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/icete-2026-conference.jpg",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/details/certifications/",
+        "github_url": "",
         "category": "Conference",
         "display_order": 4,
     },

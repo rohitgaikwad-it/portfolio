@@ -220,6 +220,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetModal = document.getElementById(modalId);
     if (!targetModal) return;
 
+    const firstGalleryBtn = targetModal.querySelector('.modal-gallery-btn');
+    if (firstGalleryBtn) {
+      firstGalleryBtn.click();
+    }
+
     targetModal.classList.add('active');
     document.body.style.overflow = 'hidden';
 
@@ -227,6 +232,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = targetModal.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus();
   }
+
+  document.querySelectorAll('.modal-gallery-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modal = btn.closest('.modal');
+      if (!modal) return;
+      const mainImg = modal.querySelector('.modal-preview-img');
+      const nextSrc = btn.getAttribute('data-src');
+      const nextAlt = btn.getAttribute('data-alt');
+      if (mainImg && nextSrc) {
+        mainImg.src = nextSrc;
+        if (nextAlt) mainImg.alt = nextAlt;
+      }
+      modal.querySelectorAll('.modal-gallery-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
 
   function closeModal(modal) {
     if (!modal) return;

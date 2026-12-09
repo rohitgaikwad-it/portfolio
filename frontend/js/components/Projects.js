@@ -166,6 +166,7 @@ export function Projects({ projects, farmData, dark }) {
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState(null);
   const [modalTab, setModalTab] = useState("overview");
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
   const visibleProjects =
@@ -174,6 +175,7 @@ export function Projects({ projects, farmData, dark }) {
   const openProject = (project) => {
     setSelected(project);
     setModalTab("overview");
+    setActiveImageIdx(0);
   };
 
   return html`
@@ -242,6 +244,12 @@ export function Projects({ projects, farmData, dark }) {
                       </span>
                     `}
                   </div>
+                  ${(project.gallery_images?.length || 0) > 1 &&
+                  html`
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700 text-slate-200 text-[11px] font-mono">
+                      ${project.gallery_images.length} Views
+                    </span>
+                  `}
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
@@ -396,15 +404,49 @@ export function Projects({ projects, farmData, dark }) {
 
               ${modalTab === "live" && selected.has_interactive_chart
                 ? html`<${FarmInteractiveCharts} farmData=${farmData} dark=${dark} />`
-                : html`
-                    <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#0B1120]">
-                      <img
-                        src=${selected.image_url}
-                        alt=${selected.title}
-                        className="w-full max-h-[380px] object-contain mx-auto"
-                      />
-                    </div>
-                  `}
+                : (() => {
+                    const gallery = selected.gallery_images?.length
+                      ? selected.gallery_images
+                      : [selected.image_url];
+                    const activeSrc = gallery[activeImageIdx] || selected.image_url;
+                    return html`
+                      <div className="space-y-3">
+                        <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#0B1120]">
+                          <img
+                            src=${activeSrc}
+                            alt=${`${selected.title} - View ${activeImageIdx + 1}`}
+                            className="w-full max-h-[420px] object-contain mx-auto"
+                          />
+                        </div>
+                        ${gallery.length > 1 &&
+                        html`
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            ${gallery.map(
+                              (imgUrl, imgIdx) => html`
+                                <button
+                                  key=${`${imgUrl}-${imgIdx}`}
+                                  type="button"
+                                  onClick=${() => setActiveImageIdx(imgIdx)}
+                                  className=${`group flex items-center gap-2 p-1.5 pr-3 rounded-xl border text-xs font-mono transition-all ${
+                                    activeImageIdx === imgIdx
+                                      ? "border-sky-500 bg-sky-500/15 text-sky-400"
+                                      : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120] text-slate-500 dark:text-slate-400 hover:border-sky-500/50"
+                                  }`}
+                                >
+                                  <img
+                                    src=${imgUrl}
+                                    alt=${`Dashboard View ${imgIdx + 1}`}
+                                    className="w-12 h-7 object-cover rounded-lg border border-slate-700/60"
+                                  />
+                                  <span>View ${imgIdx + 1}</span>
+                                </button>
+                              `
+                            )}
+                          </div>
+                        `}
+                      </div>
+                    `;
+                  })()}
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 space-y-2">

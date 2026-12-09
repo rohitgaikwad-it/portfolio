@@ -21,6 +21,7 @@ class ProjectPayload(BaseModel):
     title: str = Field(..., min_length=2, max_length=200)
     category: str = Field(..., min_length=2, max_length=100)
     image_url: str = Field(default="/uploads/projects/business-opportunity.png", max_length=500)
+    gallery_images: list[str] = Field(default_factory=list)
     description: str = Field(..., min_length=5)
     business_problem: str = Field(default="")
     objectives: list[str] = Field(default_factory=list)
@@ -119,19 +120,23 @@ async def admin_create_project(request: Request) -> JSONResponse:
     except ValidationError as exc:
         return validation_error_response(exc)
 
+    gallery = [u.strip() for u in payload.gallery_images if u.strip()]
+    if not gallery and payload.image_url:
+        gallery = [payload.image_url]
     pid = db.execute(
         """
         INSERT INTO projects (
-            title, category, image_url, description, business_problem,
+            title, category, image_url, gallery_images_json, description, business_problem,
             objectives_json, technologies_json, key_features_json,
             insights_outcomes_json, github_url, linkedin_url, live_url,
             has_interactive_chart, display_order
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
         (
             payload.title,
             payload.category,
             payload.image_url,
+            json.dumps(gallery),
             payload.description,
             payload.business_problem,
             json.dumps(payload.objectives),
@@ -161,10 +166,14 @@ async def admin_update_project(request: Request) -> JSONResponse:
     except ValidationError as exc:
         return validation_error_response(exc)
 
+    gallery = [u.strip() for u in payload.gallery_images if u.strip()]
+    if not gallery and payload.image_url:
+        gallery = [payload.image_url]
     db.execute(
         """
         UPDATE projects SET
-            title = %s, category = %s, image_url = %s, description = %s, business_problem = %s,
+            title = %s, category = %s, image_url = %s, gallery_images_json = %s,
+            description = %s, business_problem = %s,
             objectives_json = %s, technologies_json = %s, key_features_json = %s,
             insights_outcomes_json = %s, github_url = %s, linkedin_url = %s, live_url = %s,
             has_interactive_chart = %s, display_order = %s
@@ -174,6 +183,7 @@ async def admin_update_project(request: Request) -> JSONResponse:
             payload.title,
             payload.category,
             payload.image_url,
+            json.dumps(gallery),
             payload.description,
             payload.business_problem,
             json.dumps(payload.objectives),

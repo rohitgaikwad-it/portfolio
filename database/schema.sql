@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS projects (
     title VARCHAR(200) NOT NULL,
     category VARCHAR(100) NOT NULL,
     image_url VARCHAR(500) NOT NULL,
+    gallery_images_json TEXT NOT NULL,
     description TEXT NOT NULL,
     business_problem TEXT NOT NULL,
     objectives_json TEXT NOT NULL,

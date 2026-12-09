@@ -30,11 +30,16 @@ class ContactCreate(BaseModel):
 
 
 def _serialize_project(row: dict) -> dict:
+    raw_gallery = row.get("gallery_images_json")
+    gallery_images = json.loads(raw_gallery) if raw_gallery else []
+    if not gallery_images and row["image_url"]:
+        gallery_images = [row["image_url"]]
     return {
         "id": row["id"],
         "title": row["title"],
         "category": row["category"],
         "image_url": row["image_url"],
+        "gallery_images": gallery_images,
         "description": row["description"],
         "business_problem": row["business_problem"],
         "objectives": json.loads(row["objectives_json"]),

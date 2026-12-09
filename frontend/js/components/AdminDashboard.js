@@ -6,6 +6,7 @@ const EMPTY_PROJECT = {
   title: "",
   category: "Data Analytics",
   image_url: "/uploads/projects/business-opportunity.png",
+  gallery_images: [],
   description: "",
   business_problem: "",
   objectives: [""],
@@ -152,6 +153,7 @@ export function AdminDashboard({
     setSavingProj(true);
     const cleanPayload = {
       ...projForm,
+      gallery_images: (projForm.gallery_images || []).map((s) => s.trim()).filter(Boolean),
       objectives: projForm.objectives.map((s) => s.trim()).filter(Boolean),
       technologies: projForm.technologies.map((s) => s.trim()).filter(Boolean),
       key_features: projForm.key_features.map((s) => s.trim()).filter(Boolean),
@@ -181,6 +183,7 @@ export function AdminDashboard({
       title: p.title,
       category: p.category,
       image_url: p.image_url,
+      gallery_images: p.gallery_images?.length ? p.gallery_images : [p.image_url],
       description: p.description,
       business_problem: p.business_problem,
       objectives: p.objectives?.length ? p.objectives : [""],
@@ -518,6 +521,16 @@ export function AdminDashboard({
 
                         <textarea
                           rows="2"
+                          placeholder="Dashboard Gallery Image URLs (one per line)"
+                          value=${(projForm.gallery_images || []).join("\n")}
+                          onInput=${(e) =>
+                            setProjForm({ ...projForm, gallery_images: e.target.value.split("\n") })
+                          }
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
+                        ></textarea>
+
+                        <textarea
+                          rows="2"
                           required
                           placeholder="Project Description"
                           value=${projForm.description}
@@ -806,22 +819,13 @@ export function AdminDashboard({
                           onInput=${(e) => setCertForm({ ...certForm, description: e.target.value })}
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
                         ></textarea>
-                        <div className="grid grid-cols-2 gap-2">
-                          <input
-                            type="url"
-                            placeholder="LinkedIn Certificate / Post URL"
-                            value=${certForm.linkedin_url}
-                            onInput=${(e) => setCertForm({ ...certForm, linkedin_url: e.target.value })}
-                            className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
-                          />
-                          <input
-                            type="url"
-                            placeholder="GitHub Certificate URL"
-                            value=${certForm.github_url}
-                            onInput=${(e) => setCertForm({ ...certForm, github_url: e.target.value })}
-                            className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
-                          />
-                        </div>
+                        <input
+                          type="url"
+                          placeholder="LinkedIn Certificate / Post URL"
+                          value=${certForm.linkedin_url}
+                          onInput=${(e) => setCertForm({ ...certForm, linkedin_url: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
+                        />
                         <div className="flex items-center gap-2">
                           <input
                             type="text"
