@@ -6,7 +6,7 @@ PROFILE_SEED = {
     "role_title": "Data Analyst | Python Developer | Power BI Developer",
     "location": "Pune, Maharashtra, India",
     "email": "rohitgaikwad.it@gmail.com",
-    "github_url": "https://github.com/rohitgaikwad-it/rohitgaikwad-it",
+    "github_url": "https://github.com/rohitgaikwad-it",
     "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
     "summary": (
         "I am an aspiring Data Analyst with practical experience in Python, SQL, Excel, and Power BI. "
@@ -70,7 +70,8 @@ PROJECTS_SEED = [
             "Enabled side-by-side exploration of industry distribution and investment-tier requirements in Power BI.",
             "Delivered a reusable analytical workflow from raw ingestion to executive BI exploration."
         ],
-        "github_url": "https://github.com/rohitgaikwad-it/rohitgaikwad-it",
+        "github_url": "https://github.com/rohitgaikwad-it",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 1,
@@ -107,7 +108,8 @@ PROJECTS_SEED = [
             "Integrated automated data validation and MySQL storage to keep spreadsheet outputs consistent and query-ready.",
             "Streamlined recurring research workflows across Excel and CSV pipelines."
         ],
-        "github_url": "https://github.com/rohitgaikwad-it/rohitgaikwad-it",
+        "github_url": "https://github.com/rohitgaikwad-it",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 2,
@@ -143,7 +145,8 @@ PROJECTS_SEED = [
             "Identified Lettuce (3,104 kg) and Spinach (2,614 kg) as top-yielding crops compared to Cucumber (2,474 kg) and Tomato (929 kg).",
             "Tracked operational execution across 277 Completed, 36 Pending, 18 In Progress, and 14 Delayed activities alongside avg temperature (24.93 °C) and humidity (67.5%)."
         ],
-        "github_url": "https://github.com/rohitgaikwad-it/rohitgaikwad-it",
+        "github_url": "https://github.com/rohitgaikwad-it/Farm-Dashboard",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
         "live_url": "",
         "has_interactive_chart": 1,
         "display_order": 3,
@@ -180,10 +183,119 @@ PROJECTS_SEED = [
             "Structured SQL aggregations to monitor employee presence and recurring attendance trends.",
             "Provided HR stakeholders with clear Power BI KPI views for attendance monitoring."
         ],
-        "github_url": "https://github.com/rohitgaikwad-it/rohitgaikwad-it",
+        "github_url": "https://github.com/rohitgaikwad-it/HR-Analytics-",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
         "live_url": "",
         "has_interactive_chart": 0,
         "display_order": 4,
+    },
+    {
+        "title": "UPI Transaction Analytics",
+        "category": "FinTech & Digital Payments",
+        "image_url": "/assets/images/project-upi.svg",
+        "description": (
+            "Analyzed 10,000 UPI transactions (2023–2025) to evaluate transaction volume, payment values, "
+            "status reliability, merchant category distribution, and monthly/yearly trends."
+        ),
+        "business_problem": (
+            "Raw digital payment datasets require rigorous cleaning, status standardization, and multi-dimensional "
+            "segmentation across banks, devices, channels, and merchant categories to surface actionable insights."
+        ),
+        "objectives": [
+            "Clean and engineer 22 analytical attributes across 10,000 UPI transaction logs using Python.",
+            "Author 15 SQL analytical queries to measure success/failure trends, bank performance, and payment patterns.",
+            "Build a 2-page Power BI Star Schema dashboard (TMDL + PBIR) for executive financial insights."
+        ],
+        "technologies": ["Python", "SQL", "Power BI", "DAX", "Power Query"],
+        "key_features": [
+            "Python data cleaning & exploratory profiling.",
+            "15 verified SQL analytical queries.",
+            "Star Schema TMDL semantic model.",
+            "Transaction status (Success / Failed / Pending) breakdown.",
+            "Channel, device, bank, and 10-merchant-category analysis.",
+            "Monthly & yearly transaction volume trend tracking."
+        ],
+        "insights_outcomes": [
+            "Processed 10,000 transaction records spanning Jan 2023 – Dec 2025 (1,096 days) into a 22-column analytical dataset.",
+            "Identified monthly/yearly payment trends and distribution across 10 merchant categories and banking channels.",
+            "Delivered a reusable end-to-end Python, SQL, and Power BI analytics pipeline."
+        ],
+        "github_url": "https://github.com/rohitgaikwad-it/UPI-Transaction-Analytics",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "live_url": "",
+        "has_interactive_chart": 0,
+        "display_order": 5,
+    },
+    {
+        "title": "E-commerce Sales Analysis",
+        "category": "Retail & E-Commerce",
+        "image_url": "/assets/images/project-ecommerce.svg",
+        "description": (
+            "Analyzed e-commerce sales, revenue, profitability, top-performing products, and regional customer "
+            "purchasing patterns through Power BI and an automated Python HTML dashboard."
+        ),
+        "business_problem": (
+            "Retail sales trackers split across orders, product categories, and city/state geography make it hard "
+            "to track profit margins, monthly sales velocity, and regional revenue concentration."
+        ),
+        "objectives": [
+            "Model e-commerce orders and revenue datasets into a clean Power BI reporting structure.",
+            "Automate interactive geographic and KPI dashboard generation from Excel workbooks using Python.",
+            "Evaluate top-performing product categories, monthly sales trends, and customer buying behavior."
+        ],
+        "technologies": ["Power BI", "Python", "Pandas", "Excel", "HTML/JS"],
+        "key_features": [
+            "Total sales, revenue, and profit KPI analysis.",
+            "Product and category performance ranking.",
+            "Monthly sales trend evaluation.",
+            "City- and state-level India geographic sales mapping.",
+            "Automated Python HTML dashboard generator alongside Power BI (.pbix)."
+        ],
+        "insights_outcomes": [
+            "Built both an interactive Power BI dashboard (E-Dashboard.pbix) and a Python-generated web dashboard.",
+            "Mapped regional order distribution across major Indian cities and states.",
+            "Highlighted top revenue-generating product categories and seasonal sales patterns."
+        ],
+        "github_url": "https://github.com/rohitgaikwad-it/E-Commerce-Sale-Analysis",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "live_url": "",
+        "has_interactive_chart": 0,
+        "display_order": 6,
+    },
+    {
+        "title": "Agriculture Data Analytics",
+        "category": "Agritech & Analytics",
+        "image_url": "/assets/images/project-agriculture.svg",
+        "description": (
+            "Analyzed crop production, cultivated area, farming cost structure, and state/district performance "
+            "using a Power BI Star Schema semantic model and custom DAX measures."
+        ),
+        "business_problem": (
+            "Agricultural stakeholders lack unified visibility into crop-wise yield efficiency (tonnes per hectare), "
+            "input/labour/transport cost breakdowns, and state-level production performance."
+        ),
+        "objectives": [
+            "Design a Fact_Crop_Production Star Schema linking crop and geography dimensions in Power BI.",
+            "Transform raw Excel agricultural records cleanly via documented Power Query M steps.",
+            "Build custom DAX measures for total production, yield per hectare, estimated revenue, and farming costs."
+        ],
+        "technologies": ["Power BI", "DAX", "Power Query", "Excel", "Data Modeling"],
+        "key_features": [
+            "Star Schema semantic model (Fact_Crop_Production, Dim_Crop, Dim_Geography).",
+            "Custom DAX KPIs for Yield, Revenue, Input, Labour, and Transport costs.",
+            "Crop-wise and state/district performance comparisons.",
+            "Documented Power Query transformations and data model guide."
+        ],
+        "insights_outcomes": [
+            "Consolidated multi-state and multi-district crop production records into a structured analytical model.",
+            "Enabled instant comparison of Average Yield (Tonnes/Hectare) alongside full farming cost structure.",
+            "Delivered a documented Power BI report and Agriculture Insights Report PDF."
+        ],
+        "github_url": "https://github.com/rohitgaikwad-it/Agriculture-Project-",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "live_url": "",
+        "has_interactive_chart": 0,
+        "display_order": 7,
     },
 ]
 
@@ -232,6 +344,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/knowletive-internship-certificate.jpg",
         "file_type": "image",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/knowletive-internship-certificate.jpg",
         "category": "Internship Certificate",
         "display_order": 1,
     },
@@ -246,6 +360,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/tcs-ion-ai-foundation.jpg",
         "file_type": "image",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/tcs-ion-ai-foundation.jpg",
         "category": "Certification",
         "display_order": 2,
     },
@@ -260,6 +376,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/tech-expo-2026.jpg",
         "file_type": "image",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/tech-expo-2026.jpg",
         "category": "Competition",
         "display_order": 3,
     },
@@ -274,6 +392,8 @@ CERTIFICATIONS_SEED = [
         ),
         "file_url": "/uploads/certificates/icete-2026-conference.jpg",
         "file_type": "image",
+        "linkedin_url": "https://www.linkedin.com/in/rohit-gaikwad-79a1a1431/",
+        "github_url": "https://github.com/rohitgaikwad-it/portfolio/blob/main/uploads/certificates/icete-2026-conference.jpg",
         "category": "Conference",
         "display_order": 4,
     },

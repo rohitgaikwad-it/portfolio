@@ -13,6 +13,7 @@ const EMPTY_PROJECT = {
   key_features: [""],
   insights_outcomes: [""],
   github_url: "",
+  linkedin_url: "",
   live_url: "",
   has_interactive_chart: false,
   display_order: 10,
@@ -34,6 +35,8 @@ const EMPTY_CERT = {
   description: "",
   file_url: "",
   file_type: "pdf",
+  linkedin_url: "",
+  github_url: "",
   category: "Certification",
   display_order: 10,
 };
@@ -185,6 +188,7 @@ export function AdminDashboard({
       key_features: p.key_features?.length ? p.key_features : [""],
       insights_outcomes: p.insights_outcomes?.length ? p.insights_outcomes : [""],
       github_url: p.github_url || "",
+      linkedin_url: p.linkedin_url || "",
       live_url: p.live_url || "",
       has_interactive_chart: Boolean(p.has_interactive_chart),
       display_order: p.display_order || 0,
@@ -569,12 +573,19 @@ export function AdminDashboard({
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
                         ></textarea>
 
-                        <div className="grid sm:grid-cols-2 gap-3">
+                        <div className="grid sm:grid-cols-3 gap-3">
                           <input
                             type="url"
                             placeholder="GitHub Repository URL"
                             value=${projForm.github_url}
                             onInput=${(e) => setProjForm({ ...projForm, github_url: e.target.value })}
+                            className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
+                          />
+                          <input
+                            type="url"
+                            placeholder="LinkedIn Post / Profile URL"
+                            value=${projForm.linkedin_url}
+                            onInput=${(e) => setProjForm({ ...projForm, linkedin_url: e.target.value })}
                             className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
                           />
                           <input
@@ -795,6 +806,22 @@ export function AdminDashboard({
                           onInput=${(e) => setCertForm({ ...certForm, description: e.target.value })}
                           className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
                         ></textarea>
+                        <div className="grid grid-cols-2 gap-2">
+                          <input
+                            type="url"
+                            placeholder="LinkedIn Certificate / Post URL"
+                            value=${certForm.linkedin_url}
+                            onInput=${(e) => setCertForm({ ...certForm, linkedin_url: e.target.value })}
+                            className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
+                          />
+                          <input
+                            type="url"
+                            placeholder="GitHub Certificate URL"
+                            value=${certForm.github_url}
+                            onInput=${(e) => setCertForm({ ...certForm, github_url: e.target.value })}
+                            className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] text-xs"
+                          />
+                        </div>
                         <div className="flex items-center gap-2">
                           <input
                             type="text"
@@ -848,6 +875,8 @@ export function AdminDashboard({
                                       description: c.description,
                                       file_url: c.file_url || "",
                                       file_type: c.file_type || "pdf",
+                                      linkedin_url: c.linkedin_url || "",
+                                      github_url: c.github_url || "",
                                       category: c.category || "Certification",
                                       display_order: c.display_order || 0,
                                     });

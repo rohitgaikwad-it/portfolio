@@ -42,6 +42,7 @@ def _serialize_project(row: dict) -> dict:
         "key_features": json.loads(row["key_features_json"]),
         "insights_outcomes": json.loads(row["insights_outcomes_json"]),
         "github_url": row["github_url"] or "",
+        "linkedin_url": row.get("linkedin_url") or "",
         "live_url": row["live_url"] or "",
         "has_interactive_chart": bool(row["has_interactive_chart"]),
         "display_order": row["display_order"],

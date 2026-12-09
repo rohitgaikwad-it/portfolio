@@ -129,26 +129,61 @@ export function Certifications({ certifications }) {
                     </p>
                   </div>
 
-                  ${cert.file_url &&
+                  ${(cert.file_url || cert.linkedin_url || cert.github_url) &&
                   html`
-                    <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick=${() => openPreview(cert)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-sky-400 text-xs font-semibold hover:bg-sky-500/20 transition-colors"
-                      >
-                        <${Icon} name="eye" className="w-3.5 h-3.5" />
-                        <span>View Certificate</span>
-                      </button>
+                    <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                      ${cert.file_url &&
+                      html`
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick=${() => openPreview(cert)}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-sky-400 text-xs font-semibold hover:bg-sky-500/20 transition-colors"
+                          >
+                            <${Icon} name="eye" className="w-3.5 h-3.5" />
+                            <span>View Certificate</span>
+                          </button>
 
-                      <a
-                        href=${cert.file_url}
-                        download
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-emerald-500 transition-colors"
-                      >
-                        <${Icon} name="download" className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>Download</span>
-                      </a>
+                          <a
+                            href=${cert.file_url}
+                            download
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-emerald-500 transition-colors"
+                          >
+                            <${Icon} name="download" className="w-3.5 h-3.5 text-emerald-500" />
+                            <span>Download</span>
+                          </a>
+                        </div>
+                      `}
+
+                      ${(cert.linkedin_url || cert.github_url) &&
+                      html`
+                        <div className="flex flex-wrap items-center gap-2">
+                          ${cert.linkedin_url &&
+                          html`
+                            <a
+                              href=${cert.linkedin_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-semibold hover:bg-blue-500/20 transition-colors"
+                            >
+                              <${Icon} name="linkedin" className="w-3.5 h-3.5" />
+                              <span>LinkedIn</span>
+                            </a>
+                          `}
+                          ${cert.github_url &&
+                          html`
+                            <a
+                              href=${cert.github_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-sky-500 transition-colors"
+                            >
+                              <${Icon} name="github" className="w-3.5 h-3.5" />
+                              <span>GitHub</span>
+                            </a>
+                          `}
+                        </div>
+                      `}
                     </div>
                   `}
                 </div>
@@ -176,7 +211,31 @@ export function Certifications({ certifications }) {
                   ${previewCert.title}
                 </h3>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                ${previewCert.linkedin_url &&
+                html`
+                  <a
+                    href=${previewCert.linkedin_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-600 dark:text-blue-300 text-xs font-semibold hover:bg-blue-500/25"
+                  >
+                    <${Icon} name="linkedin" className="w-3.5 h-3.5" />
+                    <span>LinkedIn</span>
+                  </a>
+                `}
+                ${previewCert.github_url &&
+                html`
+                  <a
+                    href=${previewCert.github_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:border-sky-500"
+                  >
+                    <${Icon} name="github" className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                `}
                 <a
                   href=${previewCert.file_url}
                   download

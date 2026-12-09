@@ -289,7 +289,7 @@ export function Projects({ projects, farmData, dark }) {
                       <span>Case Study & Insights</span>
                     </button>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       ${project.github_url &&
                       html`
                         <a
@@ -300,6 +300,18 @@ export function Projects({ projects, farmData, dark }) {
                         >
                           <${Icon} name="github" className="w-3.5 h-3.5" />
                           <span>GitHub</span>
+                        </a>
+                      `}
+                      ${project.linkedin_url &&
+                      html`
+                        <a
+                          href=${project.linkedin_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold transition-colors"
+                        >
+                          <${Icon} name="linkedin" className="w-3.5 h-3.5" />
+                          <span>LinkedIn</span>
                         </a>
                       `}
                       ${project.live_url &&
@@ -467,7 +479,7 @@ export function Projects({ projects, farmData, dark }) {
                   )}
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   ${selected.github_url &&
                   html`
                     <a
@@ -477,7 +489,19 @@ export function Projects({ projects, farmData, dark }) {
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition-colors"
                     >
                       <${Icon} name="github" className="w-4 h-4" />
-                      <span>GitHub Repository</span>
+                      <span>View Source on GitHub</span>
+                    </a>
+                  `}
+                  ${selected.linkedin_url &&
+                  html`
+                    <a
+                      href=${selected.linkedin_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600/15 border border-blue-500/40 text-blue-600 dark:text-blue-300 text-xs font-semibold hover:bg-blue-600/25 transition-colors"
+                    >
+                      <${Icon} name="linkedin" className="w-4 h-4" />
+                      <span>LinkedIn</span>
                     </a>
                   `}
                   ${selected.live_url &&

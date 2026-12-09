@@ -155,6 +155,7 @@ class DatabaseManager:
                 key_features_json TEXT NOT NULL,
                 insights_outcomes_json TEXT NOT NULL,
                 github_url VARCHAR(500) DEFAULT '',
+                linkedin_url VARCHAR(500) DEFAULT '',
                 live_url VARCHAR(500) DEFAULT '',
                 has_interactive_chart TINYINT DEFAULT 0,
                 display_order INT DEFAULT 0,
@@ -182,6 +183,8 @@ class DatabaseManager:
                 description TEXT NOT NULL,
                 file_url VARCHAR(500) DEFAULT '',
                 file_type VARCHAR(30) DEFAULT 'pdf',
+                linkedin_url VARCHAR(500) DEFAULT '',
+                github_url VARCHAR(500) DEFAULT '',
                 category VARCHAR(80) DEFAULT 'Certification',
                 display_order INT DEFAULT 0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -215,7 +218,31 @@ class DatabaseManager:
             for stmt in ddl_statements:
                 cur.execute(stmt)
 
+        self._ensure_column("projects", "linkedin_url", "VARCHAR(500) DEFAULT ''")
+        self._ensure_column("certifications", "linkedin_url", "VARCHAR(500) DEFAULT ''")
+        self._ensure_column("certifications", "github_url", "VARCHAR(500) DEFAULT ''")
+
         self._seed_defaults()
+
+    def _ensure_column(self, table: str, column: str, definition: str) -> None:
+        """Add missing columns safely on existing SQLite or MySQL databases."""
+        if self.engine == "mysql":
+            exists = self.fetch_one(
+                """
+                SELECT COUNT(*) AS cnt
+                FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE TABLE_SCHEMA = %s AND TABLE_NAME = %s AND COLUMN_NAME = %s
+                """,
+                (config.MYSQL_DATABASE, table, column),
+            )
+            if exists and exists["cnt"] > 0:
+                return
+        else:
+            cols = self.fetch_all(f"PRAGMA table_info({table})")
+            if any(c["name"] == column for c in cols):
+                return
+
+        self.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
 
     def _seed_defaults(self) -> None:
         # 1. Admin user
@@ -259,8 +286,9 @@ class DatabaseManager:
                     INSERT INTO projects (
                         title, category, image_url, description, business_problem,
                         objectives_json, technologies_json, key_features_json,
-                        insights_outcomes_json, github_url, live_url, has_interactive_chart, display_order
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        insights_outcomes_json, github_url, linkedin_url, live_url,
+                        has_interactive_chart, display_order
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         p["title"],
@@ -273,6 +301,7 @@ class DatabaseManager:
                         json.dumps(p["key_features"]),
                         json.dumps(p["insights_outcomes"]),
                         p["github_url"],
+                        p.get("linkedin_url", ""),
                         p["live_url"],
                         p["has_interactive_chart"],
                         p["display_order"],
@@ -294,8 +323,8 @@ class DatabaseManager:
                     """
                     INSERT INTO certifications (
                         title, issuer, issue_date, credential_id, description,
-                        file_url, file_type, category, display_order
-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        file_url, file_type, linkedin_url, github_url, category, display_order
+                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         c["title"],
@@ -305,6 +334,8 @@ class DatabaseManager:
                         c["description"],
                         c["file_url"],
                         c["file_type"],
+                        c.get("linkedin_url", ""),
+                        c.get("github_url", ""),
                         c["category"],
                         c["display_order"],
                     ),

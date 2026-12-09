@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS projects (
     key_features_json TEXT NOT NULL,
     insights_outcomes_json TEXT NOT NULL,
     github_url VARCHAR(500) DEFAULT '',
+    linkedin_url VARCHAR(500) DEFAULT '',
     live_url VARCHAR(500) DEFAULT '',
     has_interactive_chart TINYINT(1) DEFAULT 0,
     display_order INT DEFAULT 0,
@@ -63,6 +64,8 @@ CREATE TABLE IF NOT EXISTS certifications (
     description TEXT NOT NULL,
     file_url VARCHAR(500) DEFAULT '',
     file_type VARCHAR(30) DEFAULT 'pdf',
+    linkedin_url VARCHAR(500) DEFAULT '',
+    github_url VARCHAR(500) DEFAULT '',
     category VARCHAR(80) DEFAULT 'Certification',
     display_order INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

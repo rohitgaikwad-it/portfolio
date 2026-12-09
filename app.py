@@ -32,6 +32,7 @@ routes = [
     *admin_routes,
     Route("/", serve_index, methods=["GET"]),
     Mount("/uploads", StaticFiles(directory=str(config.UPLOAD_DIR)), name="uploads"),
+    Mount("/assets", StaticFiles(directory=str(config.BASE_DIR / "assets")), name="assets"),
     Mount("/static", StaticFiles(directory=str(config.FRONTEND_DIR)), name="static"),
 ]
 

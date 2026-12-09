@@ -28,6 +28,7 @@ class ProjectPayload(BaseModel):
     key_features: list[str] = Field(default_factory=list)
     insights_outcomes: list[str] = Field(default_factory=list)
     github_url: str = Field(default="", max_length=500)
+    linkedin_url: str = Field(default="", max_length=500)
     live_url: str = Field(default="", max_length=500)
     has_interactive_chart: bool = False
     display_order: int = 0
@@ -49,6 +50,8 @@ class CertificationPayload(BaseModel):
     description: str = Field(..., min_length=5)
     file_url: str = Field(default="", max_length=500)
     file_type: str = Field(default="pdf", max_length=30)
+    linkedin_url: str = Field(default="", max_length=500)
+    github_url: str = Field(default="", max_length=500)
     category: str = Field(default="Certification", max_length=80)
     display_order: int = 0
 
@@ -121,8 +124,9 @@ async def admin_create_project(request: Request) -> JSONResponse:
         INSERT INTO projects (
             title, category, image_url, description, business_problem,
             objectives_json, technologies_json, key_features_json,
-            insights_outcomes_json, github_url, live_url, has_interactive_chart, display_order
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            insights_outcomes_json, github_url, linkedin_url, live_url,
+            has_interactive_chart, display_order
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
         (
             payload.title,
@@ -135,6 +139,7 @@ async def admin_create_project(request: Request) -> JSONResponse:
             json.dumps(payload.key_features),
             json.dumps(payload.insights_outcomes),
             payload.github_url,
+            payload.linkedin_url,
             payload.live_url,
             1 if payload.has_interactive_chart else 0,
             payload.display_order,
@@ -161,7 +166,7 @@ async def admin_update_project(request: Request) -> JSONResponse:
         UPDATE projects SET
             title = %s, category = %s, image_url = %s, description = %s, business_problem = %s,
             objectives_json = %s, technologies_json = %s, key_features_json = %s,
-            insights_outcomes_json = %s, github_url = %s, live_url = %s,
+            insights_outcomes_json = %s, github_url = %s, linkedin_url = %s, live_url = %s,
             has_interactive_chart = %s, display_order = %s
         WHERE id = %s
         """,
@@ -176,6 +181,7 @@ async def admin_update_project(request: Request) -> JSONResponse:
             json.dumps(payload.key_features),
             json.dumps(payload.insights_outcomes),
             payload.github_url,
+            payload.linkedin_url,
             payload.live_url,
             1 if payload.has_interactive_chart else 0,
             payload.display_order,
@@ -272,8 +278,8 @@ async def admin_create_cert(request: Request) -> JSONResponse:
     cid = db.execute(
         """
         INSERT INTO certifications (
-            title, issuer, issue_date, credential_id, description, file_url, file_type, category, display_order
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            title, issuer, issue_date, credential_id, description, file_url, file_type, linkedin_url, github_url, category, display_order
+        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
         (
             payload.title,
@@ -283,6 +289,8 @@ async def admin_create_cert(request: Request) -> JSONResponse:
             payload.description,
             payload.file_url,
             payload.file_type,
+            payload.linkedin_url,
+            payload.github_url,
             payload.category,
             payload.display_order,
         ),
@@ -309,7 +317,7 @@ async def admin_update_cert(request: Request) -> JSONResponse:
         """
         UPDATE certifications SET
             title = %s, issuer = %s, issue_date = %s, credential_id = %s,
-            description = %s, file_url = %s, file_type = %s, category = %s, display_order = %s
+            description = %s, file_url = %s, file_type = %s, linkedin_url = %s, github_url = %s, category = %s, display_order = %s
         WHERE id = %s
         """,
         (
@@ -320,6 +328,8 @@ async def admin_update_cert(request: Request) -> JSONResponse:
             payload.description,
             payload.file_url,
             payload.file_type,
+            payload.linkedin_url,
+            payload.github_url,
             payload.category,
             payload.display_order,
             cid,
