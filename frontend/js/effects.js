@@ -219,3 +219,30 @@ export function ScrollEnhancements() {
 export function HeroConstellation() {
   return null;
 }
+
+/** Shared animated glowing perimeter ring, pulse wave, and traveling energy nodes. */
+export function AnimatedProjectFrameDecor() {
+  return html`
+    <div className="contents">
+      <div className="project-frame-glow" aria-hidden="true"></div>
+      <div className="project-frame-pulse-wave" aria-hidden="true"></div>
+      <div className="project-frame-orbit" aria-hidden="true">
+        <span className="project-orbit-dot project-orbit-dot-1"></span>
+        <span className="project-orbit-dot project-orbit-dot-2"></span>
+      </div>
+      <div className="project-frame-beam" aria-hidden="true"></div>
+    </div>
+  `;
+}
+
+/** Shared animated HUD reticle brackets around media/panel frames. */
+export function AnimatedFrameCorners() {
+  return html`
+    <div className="project-frame-corners" aria-hidden="true">
+      <span className="project-corner project-corner-tl"></span>
+      <span className="project-corner project-corner-tr"></span>
+      <span className="project-corner project-corner-bl"></span>
+      <span className="project-corner project-corner-br"></span>
+    </div>
+  `;
+}

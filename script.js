@@ -216,13 +216,54 @@ document.addEventListener('DOMContentLoaded', () => {
   const modals = document.querySelectorAll('.modal');
   const modalCloseBtns = document.querySelectorAll('.modal-close, .modal-close-btn, .modal-backdrop');
 
-  function openModal(modalId) {
+  function renderFrameTechPills(stackRow, techs) {
+    if (!stackRow) return;
+    stackRow.innerHTML = '';
+    const lbl = document.createElement('span');
+    lbl.className = 'project-frame-stack-label';
+    lbl.textContent = 'View Stack:';
+    stackRow.appendChild(lbl);
+    techs.forEach(tech => {
+      const pill = document.createElement('span');
+      pill.className = 'project-frame-tech-pill';
+      pill.textContent = tech;
+      stackRow.appendChild(pill);
+    });
+  }
+
+  function updateModalImageMeta(modal, activeBtn) {
+    if (!modal || !activeBtn) return;
+    let metaBar = modal.querySelector('.modal-frame-meta');
+    if (!metaBar) {
+      metaBar = document.createElement('div');
+      metaBar.className = 'modal-frame-meta';
+      const titleEl = document.createElement('span');
+      titleEl.className = 'modal-frame-view-title';
+      const stackEl = document.createElement('div');
+      stackEl.className = 'project-frame-stack-row';
+      metaBar.appendChild(titleEl);
+      metaBar.appendChild(stackEl);
+      const strip = modal.querySelector('.modal-gallery-strip');
+      if (strip && strip.parentNode) {
+        strip.parentNode.insertBefore(metaBar, strip);
+      }
+    }
+    const label = activeBtn.querySelector('span')?.textContent?.trim() || 'Dashboard View';
+    const buttons = Array.from(modal.querySelectorAll('.modal-gallery-btn'));
+    const idx = Math.max(0, buttons.indexOf(activeBtn));
+    metaBar.querySelector('.modal-frame-view-title').textContent = `${label} (${idx + 1} / ${buttons.length})`;
+    const techs = (activeBtn.getAttribute('data-techs') || '').split(',').map(t => t.trim()).filter(Boolean);
+    renderFrameTechPills(metaBar.querySelector('.project-frame-stack-row'), techs);
+  }
+
+  function openModal(modalId, initialIdx = null) {
     const targetModal = document.getElementById(modalId);
     if (!targetModal) return;
 
-    const firstGalleryBtn = targetModal.querySelector('.modal-gallery-btn');
-    if (firstGalleryBtn) {
-      firstGalleryBtn.click();
+    const galleryBtns = targetModal.querySelectorAll('.modal-gallery-btn');
+    if (galleryBtns.length) {
+      const idx = initialIdx !== null && initialIdx >= 0 && initialIdx < galleryBtns.length ? initialIdx : 0;
+      galleryBtns[idx].click();
     }
 
     targetModal.classList.add('active');
@@ -246,7 +287,147 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       modal.querySelectorAll('.modal-gallery-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      updateModalImageMeta(modal, btn);
     });
+  });
+
+  function decorateAnimatedFrame(frameWrap, previewBox) {
+    if (frameWrap && !frameWrap.querySelector('.project-frame-orbit')) {
+      const pulseWave = document.createElement('div');
+      pulseWave.className = 'project-frame-pulse-wave';
+      pulseWave.setAttribute('aria-hidden', 'true');
+
+      const orbit = document.createElement('div');
+      orbit.className = 'project-frame-orbit';
+      orbit.setAttribute('aria-hidden', 'true');
+      orbit.innerHTML = '<span class="project-orbit-dot project-orbit-dot-1"></span><span class="project-orbit-dot project-orbit-dot-2"></span>';
+
+      const beam = frameWrap.querySelector('.project-frame-beam');
+      frameWrap.insertBefore(pulseWave, beam || null);
+      frameWrap.insertBefore(orbit, beam || null);
+    }
+
+    if (previewBox && !previewBox.querySelector('.project-frame-corners')) {
+      const corners = document.createElement('div');
+      corners.className = 'project-frame-corners';
+      corners.setAttribute('aria-hidden', 'true');
+      corners.innerHTML = [
+        '<span class="project-corner project-corner-tl"></span>',
+        '<span class="project-corner project-corner-tr"></span>',
+        '<span class="project-corner project-corner-bl"></span>',
+        '<span class="project-corner project-corner-br"></span>',
+      ].join('');
+      previewBox.appendChild(corners);
+    }
+  }
+
+  // Hydrate multi-image switcher, prev/next arrows, and per-image technology pills inside each card frame
+  const cardActiveIndexMap = new Map();
+  document.querySelectorAll('.project-card').forEach(card => {
+    const frameWrap = card.querySelector('.project-frame-wrap');
+    const previewWrap = card.querySelector('.project-preview-wrap');
+    const previewImg = previewWrap?.querySelector('.project-img');
+    const dock = card.querySelector('.project-frame-dock');
+    decorateAnimatedFrame(frameWrap, previewWrap);
+    const triggerBtn = card.querySelector('.open-modal-btn[data-modal]');
+    const modalId = triggerBtn?.getAttribute('data-modal');
+    const modal = modalId ? document.getElementById(modalId) : null;
+    const modalSlides = modal ? Array.from(modal.querySelectorAll('.modal-gallery-btn')) : [];
+    if (!previewWrap || !previewImg || !dock || !modalSlides.length) return;
+
+    const slides = modalSlides.map((btn, idx) => ({
+      src: btn.getAttribute('data-src') || '',
+      alt: btn.getAttribute('data-alt') || previewImg.alt,
+      label: btn.querySelector('span')?.textContent?.trim() || `View ${idx + 1}`,
+      techs: (btn.getAttribute('data-techs') || '').split(',').map(t => t.trim()).filter(Boolean),
+    })).filter(s => s.src);
+    if (!slides.length) return;
+
+    let currentIdx = 0;
+    cardActiveIndexMap.set(modalId, 0);
+
+    const viewLabelPill = document.createElement('span');
+    viewLabelPill.className = 'project-view-label-pill';
+    viewLabelPill.innerHTML = `<span class="project-view-label-dot"></span><span class="project-view-label-text"></span>`;
+    previewWrap.appendChild(viewLabelPill);
+
+    const viewsBadge = previewWrap.querySelector('.project-views-badge');
+    const stackRow = dock.querySelector('.project-frame-stack-row');
+    const thumbsRow = document.createElement('div');
+    thumbsRow.className = 'project-card-thumbs';
+    dock.appendChild(thumbsRow);
+
+    const setSlide = (nextIdx, animate = true) => {
+      currentIdx = (nextIdx + slides.length) % slides.length;
+      cardActiveIndexMap.set(modalId, currentIdx);
+      const slide = slides[currentIdx];
+
+      previewImg.src = slide.src;
+      previewImg.alt = slide.alt;
+      if (animate) {
+        previewImg.classList.remove('is-switching');
+        void previewImg.offsetWidth;
+        previewImg.classList.add('is-switching');
+      }
+      viewLabelPill.querySelector('.project-view-label-text').textContent = slide.label;
+      if (viewsBadge) viewsBadge.textContent = `${currentIdx + 1} / ${slides.length} Views`;
+
+      renderFrameTechPills(stackRow, slide.techs);
+      thumbsRow.querySelectorAll('.project-thumb-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === currentIdx);
+      });
+    };
+
+    if (slides.length > 1) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'project-nav-arrow project-nav-prev';
+      prevBtn.setAttribute('aria-label', 'Previous dashboard image');
+      prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>';
+      prevBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        setSlide(currentIdx - 1);
+      });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'project-nav-arrow project-nav-next';
+      nextBtn.setAttribute('aria-label', 'Next dashboard image');
+      nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>';
+      nextBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        setSlide(currentIdx + 1);
+      });
+
+      previewWrap.appendChild(prevBtn);
+      previewWrap.appendChild(nextBtn);
+
+      slides.forEach((slide, idx) => {
+        const thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = 'project-thumb-btn';
+        thumbBtn.title = slide.label;
+        const img = document.createElement('img');
+        img.src = slide.src;
+        img.alt = slide.label;
+        img.className = 'project-thumb-mini';
+        const txt = document.createElement('span');
+        txt.textContent = slide.label;
+        thumbBtn.appendChild(img);
+        thumbBtn.appendChild(txt);
+        thumbBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          setSlide(idx);
+        });
+        thumbsRow.appendChild(thumbBtn);
+      });
+    }
+
+    previewWrap.addEventListener('click', () => {
+      openModal(modalId, currentIdx);
+    });
+
+    setSlide(0, false);
   });
 
   function closeModal(modal) {
@@ -259,7 +440,8 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const modalId = btn.getAttribute('data-modal');
-      openModal(modalId);
+      const cardIdx = cardActiveIndexMap.has(modalId) ? cardActiveIndexMap.get(modalId) : null;
+      openModal(modalId, cardIdx);
     });
   });
 

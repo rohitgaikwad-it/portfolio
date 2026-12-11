@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "https://esm.sh/react@18.3.1";
 import { html, Icon } from "../icons.js";
-import { handleCardMouseMove } from "../effects.js";
+import { handleCardMouseMove } from "../effects.js?v=2";
 
 const CATEGORY_ORDER = [
   "All",

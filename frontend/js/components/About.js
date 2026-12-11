@@ -1,6 +1,6 @@
 import React from "https://esm.sh/react@18.3.1";
 import { html, Icon } from "../icons.js";
-import { handleCardMouseMove } from "../effects.js";
+import { handleCardMouseMove } from "../effects.js?v=2";
 
 export function About({ profile }) {
   const experience = profile.experience || [];
@@ -95,13 +95,13 @@ export function About({ profile }) {
               </p>
 
               <div className="pt-4 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-white/70 dark:bg-[#0B1120] border border-slate-200/70 dark:border-slate-800">
+                <div className="animated-subframe p-3 rounded-xl bg-white/70 dark:bg-[#0B1120] border border-slate-200/70 dark:border-slate-800">
                   <div className="text-[11px] font-mono text-slate-500">Primary Stack</div>
                   <div className="font-semibold text-xs sm:text-sm text-slate-900 dark:text-white mt-0.5">
                     Python · SQL · Power BI
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-white/70 dark:bg-[#0B1120] border border-slate-200/70 dark:border-slate-800">
+                <div className="animated-subframe p-3 rounded-xl bg-white/70 dark:bg-[#0B1120] border border-slate-200/70 dark:border-slate-800">
                   <div className="text-[11px] font-mono text-slate-500">Core Strength</div>
                   <div className="font-semibold text-xs sm:text-sm text-slate-900 dark:text-white mt-0.5">
                     EDA & BI Automation

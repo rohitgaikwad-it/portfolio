@@ -1,6 +1,91 @@
 import React, { useState, useEffect, useRef } from "https://esm.sh/react@18.3.1";
 import { html, Icon } from "../icons.js";
-import { handleCardMouseMove } from "../effects.js";
+import { handleCardMouseMove, AnimatedProjectFrameDecor, AnimatedFrameCorners } from "../effects.js?v=2";
+
+const PROJECT_IMAGE_META = {
+  "business-opportunity.png": {
+    label: "Solution Architecture & BI Flow",
+    techs: ["Python", "Pandas", "NumPy", "MySQL", "Power BI", "Excel"],
+  },
+  "business-opportunity-insights.png": {
+    label: "Segmentation & Investment Matrix",
+    techs: ["SQL", "MySQL", "Power BI", "DAX", "Pandas"],
+  },
+  "ai-excel-automation.png": {
+    label: "Solution Architecture & BI Flow",
+    techs: ["Python", "OpenAI/Gemini API", "OpenPyXL", "Pandas", "Excel", "MySQL"],
+  },
+  "ai-excel-workflow.png": {
+    label: "AI Enrichment & Hygiene Pipeline",
+    techs: ["OpenAI/Gemini API", "Pandas", "OpenPyXL", "Excel", "MySQL"],
+  },
+  "farm-dashboard.png": {
+    label: "Harvest & Location Overview",
+    techs: ["Power BI", "Excel", "SQL", "Python"],
+  },
+  "farm-dashboard-operations.png": {
+    label: "Crop Ops & Soil Telemetry",
+    techs: ["Python", "Pandas", "Excel", "Power BI", "SQL"],
+  },
+  "hr-analytics-dashboard.png": {
+    label: "Executive Workforce Overview",
+    techs: ["Power BI", "DAX", "MySQL", "Python", "Pandas", "Excel"],
+  },
+  "hr-attendance-operations.png": {
+    label: "Attendance & Shift Operations",
+    techs: ["Power BI", "Power Query", "DAX", "MySQL", "Excel"],
+  },
+  "hr-leave-workforce.png": {
+    label: "Leave & Workforce Directory",
+    techs: ["Power BI", "DAX", "Data Modeling", "MySQL", "Excel"],
+  },
+  "hr-attendance.png": {
+    label: "HR Analytics BI Architecture",
+    techs: ["Python", "Pandas", "Excel", "MySQL", "Power BI"],
+  },
+  "upi-executive-overview.png": {
+    label: "UPI Executive Overview",
+    techs: ["Power BI", "DAX", "SQL", "Python"],
+  },
+  "upi-detailed-insights.png": {
+    label: "Detailed Insights & Ledger",
+    techs: ["Power BI", "Power Query", "DAX", "SQL", "Python"],
+  },
+  "ecommerce-sales-dashboard.png": {
+    label: "E-commerce Sales Dashboard",
+    techs: ["Power BI", "Python", "Pandas", "Excel"],
+  },
+  "ecommerce-performance-trends.png": {
+    label: "eCommerce Performance & Trends",
+    techs: ["Power BI", "DAX", "Power Query", "Python", "Excel"],
+  },
+  "agriculture-executive-summary.png": {
+    label: "Agriculture Executive Summary",
+    techs: ["Power BI", "DAX", "Data Modeling", "Excel"],
+  },
+  "agriculture-performance-insights.png": {
+    label: "Performance & Crop Insights",
+    techs: ["Power BI", "Power Query", "DAX", "Excel", "Data Modeling"],
+  },
+  "farm-abc-overview.png": {
+    label: "Agriculture Overview & Tasks",
+    techs: ["Power BI", "DAX", "Power Query", "Excel"],
+  },
+  "farm-abc-krishimitra-ai.png": {
+    label: "KrishiMitra AI • Yield & Soil",
+    techs: ["Power BI", "Python", "DAX", "Power Query", "Excel"],
+  },
+};
+
+function getImageFrameMeta(imgUrl, project, idx) {
+  const cleanName = (imgUrl || "").split("?")[0].split("/").pop();
+  const mapped = PROJECT_IMAGE_META[cleanName];
+  if (mapped) return mapped;
+  return {
+    label: `Dashboard View ${idx + 1}`,
+    techs: project?.technologies || [],
+  };
+}
 
 function FarmInteractiveCharts({ farmData, dark }) {
   const farmCanvasRef = useRef(null);
@@ -167,15 +252,39 @@ export function Projects({ projects, farmData, dark }) {
   const [selected, setSelected] = useState(null);
   const [modalTab, setModalTab] = useState("overview");
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [cardImgIndices, setCardImgIndices] = useState({});
 
   const categories = ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
   const visibleProjects =
     filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
-  const openProject = (project) => {
+  const getCardGallery = (project) =>
+    project.gallery_images?.length ? project.gallery_images : [project.image_url];
+
+  const getCardIdx = (project) => {
+    const gallery = getCardGallery(project);
+    const idx = cardImgIndices[project.id] ?? 0;
+    return idx >= 0 && idx < gallery.length ? idx : 0;
+  };
+
+  const stepCardImage = (e, project, delta) => {
+    e.stopPropagation();
+    const gallery = getCardGallery(project);
+    if (gallery.length <= 1) return;
+    const current = getCardIdx(project);
+    const next = (current + delta + gallery.length) % gallery.length;
+    setCardImgIndices((prev) => ({ ...prev, [project.id]: next }));
+  };
+
+  const selectCardImage = (e, project, idx) => {
+    e.stopPropagation();
+    setCardImgIndices((prev) => ({ ...prev, [project.id]: idx }));
+  };
+
+  const openProject = (project, initialIdx = null) => {
     setSelected(project);
     setModalTab("overview");
-    setActiveImageIdx(0);
+    setActiveImageIdx(initialIdx !== null ? initialIdx : getCardIdx(project));
   };
 
   return html`
@@ -215,47 +324,150 @@ export function Projects({ projects, farmData, dark }) {
         </div>
 
         <div className="grid md:grid-cols-2 gap-7">
-          ${visibleProjects.map(
-            (project, idx) => html`
+          ${visibleProjects.map((project, idx) => {
+            const gallery = getCardGallery(project);
+            const activeCardIdx = getCardIdx(project);
+            const activeImgUrl = gallery[activeCardIdx] || project.image_url;
+            const frameMeta = getImageFrameMeta(activeImgUrl, project, activeCardIdx);
+
+            return html`
               <article
                 key=${project.id}
                 onMouseMove=${handleCardMouseMove}
-                className=${`reveal reveal-delay-${(idx % 2) + 1} dashboard-card flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden shadow-sm hover:border-sky-500/50`}
+                className=${`reveal reveal-delay-${(idx % 2) + 1} dashboard-card project-card-animated flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden shadow-sm hover:border-sky-500/50`}
               >
-                <div
-                  onClick=${() => openProject(project)}
-                  className="relative aspect-[16/9] bg-[#0B1120] overflow-hidden cursor-pointer group"
-                >
-                  <img
-                    src=${project.image_url}
-                    alt=${project.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
-                  <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700 text-sky-300 text-[11px] font-mono">
-                      ${project.category}
-                    </span>
-                    ${project.has_interactive_chart &&
-                    html`
-                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono">
-                        Live Charts
-                      </span>
-                    `}
+                <!-- Animated Project Image Frame with Multi-Image Switcher & Per-Image Technology Strip -->
+                <div className="p-4 sm:p-5 pb-1">
+                  <div className="project-frame-outer">
+                    <${AnimatedProjectFrameDecor} />
+                    <div className="project-frame-inner">
+                      <div
+                        onClick=${() => openProject(project, activeCardIdx)}
+                        className="relative aspect-[16/9] bg-[#0B1120] overflow-hidden cursor-pointer group"
+                      >
+                        <img
+                          key=${activeImgUrl}
+                          src=${activeImgUrl}
+                          alt=${`${project.title} — ${frameMeta.label}`}
+                          loading="lazy"
+                          className="project-frame-img w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                        <div className="project-frame-sheen" aria-hidden="true"></div>
+                        <${AnimatedFrameCorners} />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent pointer-events-none"></div>
+
+                        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-sky-300 text-[11px] font-mono truncate">
+                              ${project.category}
+                            </span>
+                            ${project.has_interactive_chart &&
+                            html`
+                              <span className="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono shrink-0">
+                                Live Charts
+                              </span>
+                            `}
+                          </div>
+                          <span className="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-sky-500/35 text-slate-100 text-[11px] font-mono shrink-0">
+                            ${activeCardIdx + 1} / ${gallery.length} Views
+                          </span>
+                        </div>
+
+                        ${gallery.length > 1 &&
+                        html`
+                          <div className="contents">
+                            <button
+                              type="button"
+                              aria-label="Previous project dashboard view"
+                              onClick=${(e) => stepCardImage(e, project, -1)}
+                              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-950/80 hover:bg-sky-500 border border-slate-600/80 hover:border-sky-400 text-white flex items-center justify-center shadow-lg transition-all"
+                            >
+                              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                                <path d="m15 18-6-6 6-6" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Next project dashboard view"
+                              onClick=${(e) => stepCardImage(e, project, 1)}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-slate-950/80 hover:bg-sky-500 border border-slate-600/80 hover:border-sky-400 text-white flex items-center justify-center shadow-lg transition-all"
+                            >
+                              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                                <path d="m9 18 6-6-6-6" />
+                              </svg>
+                            </button>
+                          </div>
+                        `}
+
+                        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-slate-100 text-[11px] font-medium truncate">
+                            <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                            <span className="truncate">${frameMeta.label}</span>
+                          </span>
+                          <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                            <${Icon} name="eye" className="w-3 h-3" />
+                            <span>Inspect Case Study</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Image-Wise Technology Strip + Multi-Image Thumbnail Switcher inside Frame -->
+                      <div className="px-3 py-2.5 bg-[#080E1E] border-t border-slate-800/90 space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400/90 mr-1">
+                            View Stack:
+                          </span>
+                          ${(frameMeta.techs || []).map(
+                            (tech) => html`
+                              <span
+                                key=${`${project.id}-${activeCardIdx}-${tech}`}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/95 border border-sky-500/30 text-sky-200 text-[10.5px] font-mono shadow-sm"
+                              >
+                                <span className="w-1 h-1 rounded-full bg-emerald-400"></span>
+                                ${tech}
+                              </span>
+                            `
+                          )}
+                        </div>
+
+                        ${gallery.length > 1 &&
+                        html`
+                          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                            ${gallery.map((imgUrl, imgIdx) => {
+                              const thumbMeta = getImageFrameMeta(imgUrl, project, imgIdx);
+                              const isActive = activeCardIdx === imgIdx;
+                              return html`
+                                <button
+                                  key=${`${imgUrl}-${imgIdx}`}
+                                  type="button"
+                                  onClick=${(e) => selectCardImage(e, project, imgIdx)}
+                                  title=${thumbMeta.label}
+                                  className=${`group/thumb flex items-center gap-1.5 p-1 pr-2 rounded-lg border text-[10.5px] font-mono transition-all shrink-0 ${
+                                    isActive
+                                      ? "border-sky-400 bg-sky-500/15 text-sky-200 shadow-sm shadow-sky-500/20"
+                                      : "border-slate-800 bg-slate-900/75 text-slate-400 hover:border-sky-500/50 hover:text-slate-200"
+                                  }`}
+                                >
+                                  <img
+                                    src=${imgUrl}
+                                    alt=${thumbMeta.label}
+                                    className="w-10 h-6 object-cover rounded border border-slate-700/70"
+                                  />
+                                  <span className="max-w-[115px] truncate">${thumbMeta.label}</span>
+                                </button>
+                              `;
+                            })}
+                          </div>
+                        `}
+                      </div>
+                    </div>
                   </div>
-                  ${(project.gallery_images?.length || 0) > 1 &&
-                  html`
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700 text-slate-200 text-[11px] font-mono">
-                      ${project.gallery_images.length} Views
-                    </span>
-                  `}
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <h3
-                      onClick=${() => openProject(project)}
+                      onClick=${() => openProject(project, activeCardIdx)}
                       className="font-display text-xl font-bold text-slate-900 dark:text-white hover:text-sky-500 cursor-pointer transition-colors"
                     >
                       ${project.title}
@@ -290,7 +502,7 @@ export function Projects({ projects, farmData, dark }) {
                   <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
                     <button
                       type="button"
-                      onClick=${() => openProject(project)}
+                      onClick=${() => openProject(project, activeCardIdx)}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold transition-colors"
                     >
                       <${Icon} name="eye" className="w-3.5 h-3.5" />
@@ -351,7 +563,7 @@ export function Projects({ projects, farmData, dark }) {
           onClick=${() => setSelected(null)}
         >
           <div
-            className="animate-modal-in w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-2xl"
+            className="animate-modal-in animated-panel-frame w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-2xl"
             onClick=${(e) => e.stopPropagation()}
           >
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 glass-panel">
@@ -408,40 +620,71 @@ export function Projects({ projects, farmData, dark }) {
                     const gallery = selected.gallery_images?.length
                       ? selected.gallery_images
                       : [selected.image_url];
-                    const activeSrc = gallery[activeImageIdx] || selected.image_url;
+                    const safeIdx =
+                      activeImageIdx >= 0 && activeImageIdx < gallery.length ? activeImageIdx : 0;
+                    const activeSrc = gallery[safeIdx] || selected.image_url;
+                    const modalMeta = getImageFrameMeta(activeSrc, selected, safeIdx);
                     return html`
                       <div className="space-y-3">
-                        <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#0B1120]">
-                          <img
-                            src=${activeSrc}
-                            alt=${`${selected.title} - View ${activeImageIdx + 1}`}
-                            className="w-full max-h-[420px] object-contain mx-auto"
-                          />
+                        <div className="p-2">
+                          <div className="project-frame-outer">
+                            <${AnimatedProjectFrameDecor} />
+                            <div className="project-frame-inner">
+                              <div className="relative bg-[#0B1120]">
+                                <img
+                                  key=${activeSrc}
+                                  src=${activeSrc}
+                                  alt=${`${selected.title} - ${modalMeta.label}`}
+                                  className="project-frame-img w-full max-h-[420px] object-contain mx-auto"
+                                />
+                                <div className="project-frame-sheen" aria-hidden="true"></div>
+                                <${AnimatedFrameCorners} />
+                              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#080E1E] border-t border-slate-800">
+                                <span className="text-xs font-medium text-slate-200">
+                                  ${modalMeta.label} (${safeIdx + 1} / ${gallery.length})
+                                </span>
+                                <div className="flex flex-wrap gap-1.5">
+                                  ${(modalMeta.techs || []).map(
+                                    (tech) => html`
+                                      <span
+                                        key=${`modal-${safeIdx}-${tech}`}
+                                        className="px-2 py-0.5 rounded-md bg-slate-900 border border-sky-500/30 text-sky-300 text-[10.5px] font-mono"
+                                      >
+                                        ${tech}
+                                      </span>
+                                    `
+                                  )}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                         ${gallery.length > 1 &&
                         html`
                           <div className="flex flex-wrap items-center gap-2.5">
-                            ${gallery.map(
-                              (imgUrl, imgIdx) => html`
+                            ${gallery.map((imgUrl, imgIdx) => {
+                              const thumbMeta = getImageFrameMeta(imgUrl, selected, imgIdx);
+                              return html`
                                 <button
                                   key=${`${imgUrl}-${imgIdx}`}
                                   type="button"
                                   onClick=${() => setActiveImageIdx(imgIdx)}
                                   className=${`group flex items-center gap-2 p-1.5 pr-3 rounded-xl border text-xs font-mono transition-all ${
-                                    activeImageIdx === imgIdx
+                                    safeIdx === imgIdx
                                       ? "border-sky-500 bg-sky-500/15 text-sky-400"
                                       : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1120] text-slate-500 dark:text-slate-400 hover:border-sky-500/50"
                                   }`}
                                 >
                                   <img
                                     src=${imgUrl}
-                                    alt=${`Dashboard View ${imgIdx + 1}`}
+                                    alt=${thumbMeta.label}
                                     className="w-12 h-7 object-cover rounded-lg border border-slate-700/60"
                                   />
-                                  <span>View ${imgIdx + 1}</span>
+                                  <span>${thumbMeta.label}</span>
                                 </button>
-                              `
-                            )}
+                              `;
+                            })}
                           </div>
                         `}
                       </div>

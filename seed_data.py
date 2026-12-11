@@ -42,6 +42,10 @@ PROJECTS_SEED = [
         "title": "Business Opportunity Intelligence & Market Potential Analysis",
         "category": "Business Intelligence",
         "image_url": "/uploads/projects/business-opportunity.png",
+        "gallery_images": [
+            "/uploads/projects/business-opportunity.png",
+            "/uploads/projects/business-opportunity-insights.png",
+        ],
         "description": (
             "Developed a business intelligence solution to analyze approximately 200,000 business ideas and "
             "identify business opportunities based on industry, investment requirements, business categories, and market potential."
@@ -80,6 +84,10 @@ PROJECTS_SEED = [
         "title": "AI Automation in Excel",
         "category": "Automation & AI",
         "image_url": "/uploads/projects/ai-excel-automation.png",
+        "gallery_images": [
+            "/uploads/projects/ai-excel-automation.png",
+            "/uploads/projects/ai-excel-workflow.png",
+        ],
         "description": (
             "Developed an AI-powered Excel automation solution to automate business data research, "
             "processing, and data entry."
@@ -118,6 +126,10 @@ PROJECTS_SEED = [
         "title": "Farm Dashboard – Agricultural Data Analysis",
         "category": "Power BI & Analytics",
         "image_url": "/uploads/projects/farm-dashboard.png",
+        "gallery_images": [
+            "/uploads/projects/farm-dashboard.png",
+            "/uploads/projects/farm-dashboard-operations.png",
+        ],
         "description": (
             "Developed an interactive agricultural dashboard to analyze farming-related information across "
             "three regional farms (Pune, Nashik, and Satara) and present meaningful insights through data visualization."
@@ -159,6 +171,7 @@ PROJECTS_SEED = [
             "/uploads/projects/hr-analytics-dashboard.png",
             "/uploads/projects/hr-attendance-operations.png",
             "/uploads/projects/hr-leave-workforce.png",
+            "/uploads/projects/hr-attendance.png",
         ],
         "description": (
             "Analyzed employee attendance data across 250 employees to evaluate attendance rates, "

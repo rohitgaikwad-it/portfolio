@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rohit Gaikwad | Data Analyst & Power BI Developer">
   <meta property="og:description" content="Explore interactive Power BI dashboards, SQL analytics, Python data cleaning, and business intelligence case studies.">
-  <meta property="og:image" content="assets/images/profile-avatar.svg">
+  <meta property="og:image" content="assets/images/profile-photo.jpg">
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
@@ -42,11 +42,7 @@
     <div class="nav-container">
       <a href="#home" class="nav-brand" aria-label="Rohit Gaikwad Home">
         <div class="brand-symbol">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"></line>
-            <line x1="12" y1="20" x2="12" y2="4"></line>
-            <line x1="6" y1="20" x2="6" y2="14"></line>
-          </svg>
+          <img src="assets/images/profile-photo.jpg" alt="Rohit Gaikwad" class="brand-avatar-img">
         </div>
         <div class="brand-text">
           <span class="brand-name">Rohit Gaikwad</span>
@@ -183,10 +179,16 @@
         <!-- Profile Visual & Tech Glow Frame -->
         <div class="hero-visual animate-fade-in">
           <div class="profile-card-wrapper">
-            <div class="profile-glow-ring"></div>
+            <div class="profile-glow-ring" aria-hidden="true"></div>
+            <div class="profile-orbit-ring" aria-hidden="true">
+              <span class="orbit-node orbit-node-1"></span>
+              <span class="orbit-node orbit-node-2"></span>
+            </div>
+            <div class="profile-pulse-wave" aria-hidden="true"></div>
             <div class="profile-card">
+              <div class="profile-border-track" aria-hidden="true"></div>
               <div class="profile-image-box">
-                <img src="assets/images/profile-avatar.svg" alt="Rohit Gaikwad - Data Analyst & Power BI Developer" class="profile-img">
+                <img src="assets/images/profile-photo.jpg" alt="Rohit Gaikwad - Data Analyst & Power BI Developer" class="profile-img">
               </div>
               
               <!-- Floating Tech Badges -->
@@ -194,7 +196,15 @@
                 <span class="badge-icon">📊</span>
                 <span class="badge-name">Power BI</span>
               </div>
-              <div class="floating-badge badge-sql" title="Structured Query Language">
+              <div class="floating-badge badge-dax" title="Data Analysis Expressions (DAX)">
+                <span class="badge-icon">⚡</span>
+                <span class="badge-name">DAX</span>
+              </div>
+              <div class="floating-badge badge-pquery" title="Power Query ETL &amp; Transformation">
+                <span class="badge-icon">🔄</span>
+                <span class="badge-name">Power Query</span>
+              </div>
+              <div class="floating-badge badge-sql" title="MySQL Relational Database">
                 <span class="badge-icon">🗄️</span>
                 <span class="badge-name">MySQL</span>
               </div>
@@ -202,9 +212,17 @@
                 <span class="badge-icon">🐍</span>
                 <span class="badge-name">Python</span>
               </div>
-              <div class="floating-badge badge-excel" title="Advanced Excel & DAX">
+              <div class="floating-badge badge-modeling" title="Star Schema &amp; Data Modeling">
+                <span class="badge-icon">🧩</span>
+                <span class="badge-name">Data Modeling</span>
+              </div>
+              <div class="floating-badge badge-excel" title="Microsoft Excel">
                 <span class="badge-icon">📈</span>
                 <span class="badge-name">Excel</span>
+              </div>
+              <div class="floating-badge badge-dashboard" title="Dashboard Development">
+                <span class="badge-icon">📉</span>
+                <span class="badge-name">Dashboard Development</span>
               </div>
             </div>
           </div>
@@ -577,14 +595,31 @@
 
           <!-- PROJECT 1: HR Analytics Dashboard -->
           <article class="project-card" data-tags="power-bi python sql" id="project-hr">
-            <div class="project-preview-wrap">
-              <img src="uploads/projects/hr-analytics-dashboard.png" alt="HR Analytics Dashboard Power BI Preview" class="project-img" loading="lazy">
-              <span class="project-views-badge">3 Views</span>
-              <div class="preview-overlay">
-                <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-hr">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  <span>Read Full Case Study</span>
-                </button>
+            <div class="project-frame-wrap">
+              <div class="project-frame-glow" aria-hidden="true"></div>
+              <div class="project-frame-beam" aria-hidden="true"></div>
+              <div class="project-frame-inner">
+                <div class="project-preview-wrap">
+                  <img src="uploads/projects/hr-analytics-dashboard.png" alt="HR Analytics Dashboard Power BI Preview" class="project-img" loading="lazy">
+                  <div class="project-frame-sheen" aria-hidden="true"></div>
+                  <span class="project-views-badge">1 / 4 Views</span>
+                  <div class="preview-overlay">
+                    <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-hr">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <span>Read Full Case Study</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="project-frame-dock">
+                  <div class="project-frame-stack-row">
+                    <span class="project-frame-stack-label">View Stack:</span>
+                    <span class="project-frame-tech-pill">Power BI</span>
+                    <span class="project-frame-tech-pill">DAX</span>
+                    <span class="project-frame-tech-pill">MySQL</span>
+                    <span class="project-frame-tech-pill">Python</span>
+                    <span class="project-frame-tech-pill">Pandas</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -642,14 +677,30 @@
 
           <!-- PROJECT 2: UPI Transaction Analytics -->
           <article class="project-card" data-tags="power-bi python sql" id="project-upi">
-            <div class="project-preview-wrap">
-              <img src="uploads/projects/upi-executive-overview.png" alt="UPI Transaction Analytics Dashboard Preview" class="project-img" loading="lazy">
-              <span class="project-views-badge">2 Views</span>
-              <div class="preview-overlay">
-                <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-upi">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  <span>Read Full Case Study</span>
-                </button>
+            <div class="project-frame-wrap">
+              <div class="project-frame-glow" aria-hidden="true"></div>
+              <div class="project-frame-beam" aria-hidden="true"></div>
+              <div class="project-frame-inner">
+                <div class="project-preview-wrap">
+                  <img src="uploads/projects/upi-executive-overview.png" alt="UPI Transaction Analytics Dashboard Preview" class="project-img" loading="lazy">
+                  <div class="project-frame-sheen" aria-hidden="true"></div>
+                  <span class="project-views-badge">1 / 2 Views</span>
+                  <div class="preview-overlay">
+                    <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-upi">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <span>Read Full Case Study</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="project-frame-dock">
+                  <div class="project-frame-stack-row">
+                    <span class="project-frame-stack-label">View Stack:</span>
+                    <span class="project-frame-tech-pill">Power BI</span>
+                    <span class="project-frame-tech-pill">DAX</span>
+                    <span class="project-frame-tech-pill">SQL</span>
+                    <span class="project-frame-tech-pill">Python</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -705,14 +756,30 @@
 
           <!-- PROJECT 3: E-commerce Sales Analysis -->
           <article class="project-card" data-tags="power-bi sql excel" id="project-ecommerce">
-            <div class="project-preview-wrap">
-              <img src="uploads/projects/ecommerce-sales-dashboard.png" alt="E-commerce Sales Analysis Dashboard Preview" class="project-img" loading="lazy">
-              <span class="project-views-badge">2 Views</span>
-              <div class="preview-overlay">
-                <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-ecommerce">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  <span>Read Full Case Study</span>
-                </button>
+            <div class="project-frame-wrap">
+              <div class="project-frame-glow" aria-hidden="true"></div>
+              <div class="project-frame-beam" aria-hidden="true"></div>
+              <div class="project-frame-inner">
+                <div class="project-preview-wrap">
+                  <img src="uploads/projects/ecommerce-sales-dashboard.png" alt="E-commerce Sales Analysis Dashboard Preview" class="project-img" loading="lazy">
+                  <div class="project-frame-sheen" aria-hidden="true"></div>
+                  <span class="project-views-badge">1 / 2 Views</span>
+                  <div class="preview-overlay">
+                    <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-ecommerce">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <span>Read Full Case Study</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="project-frame-dock">
+                  <div class="project-frame-stack-row">
+                    <span class="project-frame-stack-label">View Stack:</span>
+                    <span class="project-frame-tech-pill">Power BI</span>
+                    <span class="project-frame-tech-pill">Python</span>
+                    <span class="project-frame-tech-pill">Pandas</span>
+                    <span class="project-frame-tech-pill">Excel</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -768,14 +835,30 @@
 
           <!-- PROJECT 4: Agriculture Data Analytics -->
           <article class="project-card" data-tags="power-bi python excel" id="project-agriculture">
-            <div class="project-preview-wrap">
-              <img src="uploads/projects/agriculture-executive-summary.png" alt="Agriculture Data Analytics Dashboard Preview" class="project-img" loading="lazy">
-              <span class="project-views-badge">2 Views</span>
-              <div class="preview-overlay">
-                <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-agriculture">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  <span>Read Full Case Study</span>
-                </button>
+            <div class="project-frame-wrap">
+              <div class="project-frame-glow" aria-hidden="true"></div>
+              <div class="project-frame-beam" aria-hidden="true"></div>
+              <div class="project-frame-inner">
+                <div class="project-preview-wrap">
+                  <img src="uploads/projects/agriculture-executive-summary.png" alt="Agriculture Data Analytics Dashboard Preview" class="project-img" loading="lazy">
+                  <div class="project-frame-sheen" aria-hidden="true"></div>
+                  <span class="project-views-badge">1 / 2 Views</span>
+                  <div class="preview-overlay">
+                    <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-agriculture">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <span>Read Full Case Study</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="project-frame-dock">
+                  <div class="project-frame-stack-row">
+                    <span class="project-frame-stack-label">View Stack:</span>
+                    <span class="project-frame-tech-pill">Power BI</span>
+                    <span class="project-frame-tech-pill">DAX</span>
+                    <span class="project-frame-tech-pill">Data Modeling</span>
+                    <span class="project-frame-tech-pill">Excel</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -830,14 +913,30 @@
 
           <!-- PROJECT 5: Farm A, B & C – Comparative Agriculture Analytics -->
           <article class="project-card" data-tags="power-bi python excel" id="project-farm-abc">
-            <div class="project-preview-wrap">
-              <img src="uploads/projects/farm-abc-overview.png" alt="Farm A, B & C Comparative Agriculture Analytics Dashboard Preview" class="project-img" loading="lazy">
-              <span class="project-views-badge">2 Views</span>
-              <div class="preview-overlay">
-                <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-farm-abc">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  <span>Read Full Case Study</span>
-                </button>
+            <div class="project-frame-wrap">
+              <div class="project-frame-glow" aria-hidden="true"></div>
+              <div class="project-frame-beam" aria-hidden="true"></div>
+              <div class="project-frame-inner">
+                <div class="project-preview-wrap">
+                  <img src="uploads/projects/farm-abc-overview.png" alt="Farm A, B & C Comparative Agriculture Analytics Dashboard Preview" class="project-img" loading="lazy">
+                  <div class="project-frame-sheen" aria-hidden="true"></div>
+                  <span class="project-views-badge">1 / 2 Views</span>
+                  <div class="preview-overlay">
+                    <button class="btn btn-sm btn-light open-modal-btn" data-modal="modal-farm-abc">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <span>Read Full Case Study</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="project-frame-dock">
+                  <div class="project-frame-stack-row">
+                    <span class="project-frame-stack-label">View Stack:</span>
+                    <span class="project-frame-tech-pill">Power BI</span>
+                    <span class="project-frame-tech-pill">DAX</span>
+                    <span class="project-frame-tech-pill">Power Query</span>
+                    <span class="project-frame-tech-pill">Excel</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1248,17 +1347,21 @@
         <div class="modal-preview-wrapper">
           <img src="uploads/projects/hr-analytics-dashboard.png" alt="HR Analytics Dashboard Overview" class="modal-preview-img">
           <div class="modal-gallery-strip">
-            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/hr-analytics-dashboard.png" data-alt="HR Analytics Dashboard Overview">
+            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/hr-analytics-dashboard.png" data-alt="HR Analytics Dashboard Overview" data-techs="Power BI,DAX,MySQL,Python,Pandas,Excel">
               <img src="uploads/projects/hr-analytics-dashboard.png" alt="HR Overview Thumbnail" class="modal-gallery-thumb">
               <span>Overview</span>
             </button>
-            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/hr-attendance-operations.png" data-alt="Attendance &amp; Shift Operations">
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/hr-attendance-operations.png" data-alt="Attendance &amp; Shift Operations" data-techs="Power BI,Power Query,DAX,MySQL,Excel">
               <img src="uploads/projects/hr-attendance-operations.png" alt="Attendance &amp; Shifts Thumbnail" class="modal-gallery-thumb">
               <span>Attendance &amp; Shifts</span>
             </button>
-            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/hr-leave-workforce.png" data-alt="Leave &amp; Workforce Directory">
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/hr-leave-workforce.png" data-alt="Leave &amp; Workforce Directory" data-techs="Power BI,DAX,Data Modeling,MySQL,Excel">
               <img src="uploads/projects/hr-leave-workforce.png" alt="Leave &amp; Workforce Thumbnail" class="modal-gallery-thumb">
               <span>Leave &amp; Workforce</span>
+            </button>
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/hr-attendance.png" data-alt="HR Analytics Solution Architecture &amp; BI Flow" data-techs="Python,Pandas,Excel,MySQL,Power BI">
+              <img src="uploads/projects/hr-attendance.png" alt="BI Pipeline Flow Thumbnail" class="modal-gallery-thumb">
+              <span>BI Pipeline Flow</span>
             </button>
           </div>
         </div>
@@ -1387,11 +1490,11 @@ SUM(Fact_Attendance[OvertimeHours]) - [Allocated_Monthly_OT_Budget]</code></pre>
         <div class="modal-preview-wrapper">
           <img src="uploads/projects/upi-executive-overview.png" alt="UPI Transaction Analytics Executive Overview" class="modal-preview-img">
           <div class="modal-gallery-strip">
-            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/upi-executive-overview.png" data-alt="UPI Transaction Analytics Executive Overview">
+            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/upi-executive-overview.png" data-alt="UPI Transaction Analytics Executive Overview" data-techs="Power BI,DAX,SQL,Python">
               <img src="uploads/projects/upi-executive-overview.png" alt="Executive Overview Thumbnail" class="modal-gallery-thumb">
               <span>Executive Overview</span>
             </button>
-            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/upi-detailed-insights.png" data-alt="UPI Transaction Analytics Detailed Insights">
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/upi-detailed-insights.png" data-alt="UPI Transaction Analytics Detailed Insights" data-techs="Power BI,Power Query,DAX,SQL,Python">
               <img src="uploads/projects/upi-detailed-insights.png" alt="Detailed Insights Thumbnail" class="modal-gallery-thumb">
               <span>Detailed Insights</span>
             </button>
@@ -1511,11 +1614,11 @@ FROM HourlyMetrics;</code></pre>
         <div class="modal-preview-wrapper">
           <img src="uploads/projects/ecommerce-sales-dashboard.png" alt="E-commerce Sales Dashboard" class="modal-preview-img">
           <div class="modal-gallery-strip">
-            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/ecommerce-sales-dashboard.png" data-alt="E-commerce Sales Dashboard">
+            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/ecommerce-sales-dashboard.png" data-alt="E-commerce Sales Dashboard" data-techs="Power BI,Python,Pandas,Excel">
               <img src="uploads/projects/ecommerce-sales-dashboard.png" alt="Sales Dashboard Thumbnail" class="modal-gallery-thumb">
               <span>Sales Dashboard</span>
             </button>
-            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/ecommerce-performance-trends.png" data-alt="eCommerce Performance &amp; Trends Dashboard">
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/ecommerce-performance-trends.png" data-alt="eCommerce Performance &amp; Trends Dashboard" data-techs="Power BI,DAX,Power Query,Python,Excel">
               <img src="uploads/projects/ecommerce-performance-trends.png" alt="Performance &amp; Trends Thumbnail" class="modal-gallery-thumb">
               <span>Performance &amp; Trends</span>
             </button>
@@ -1611,11 +1714,11 @@ FROM HourlyMetrics;</code></pre>
         <div class="modal-preview-wrapper">
           <img src="uploads/projects/agriculture-executive-summary.png" alt="Agriculture Analytics Executive Summary" class="modal-preview-img">
           <div class="modal-gallery-strip">
-            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/agriculture-executive-summary.png" data-alt="Agriculture Analytics Executive Summary">
+            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/agriculture-executive-summary.png" data-alt="Agriculture Analytics Executive Summary" data-techs="Power BI,DAX,Data Modeling,Excel">
               <img src="uploads/projects/agriculture-executive-summary.png" alt="Executive Summary Thumbnail" class="modal-gallery-thumb">
               <span>Executive Summary</span>
             </button>
-            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/agriculture-performance-insights.png" data-alt="Agriculture Performance &amp; Insights">
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/agriculture-performance-insights.png" data-alt="Agriculture Performance &amp; Insights" data-techs="Power BI,Power Query,DAX,Excel,Data Modeling">
               <img src="uploads/projects/agriculture-performance-insights.png" alt="Performance &amp; Insights Thumbnail" class="modal-gallery-thumb">
               <span>Performance &amp; Insights</span>
             </button>
@@ -1711,11 +1814,11 @@ FROM HourlyMetrics;</code></pre>
         <div class="modal-preview-wrapper">
           <img src="uploads/projects/farm-abc-overview.png" alt="Farm A, B &amp; C Agriculture Overview Dashboard" class="modal-preview-img">
           <div class="modal-gallery-strip">
-            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/farm-abc-overview.png" data-alt="Farm A, B &amp; C Agriculture Overview Dashboard">
+            <button type="button" class="modal-gallery-btn active" data-src="uploads/projects/farm-abc-overview.png" data-alt="Farm A, B &amp; C Agriculture Overview Dashboard" data-techs="Power BI,DAX,Power Query,Excel">
               <img src="uploads/projects/farm-abc-overview.png" alt="Agriculture Overview Thumbnail" class="modal-gallery-thumb">
               <span>Agriculture Overview</span>
             </button>
-            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/farm-abc-krishimitra-ai.png" data-alt="KrishiMitra AI Crop Yield Predictions &amp; Soil Intelligence">
+            <button type="button" class="modal-gallery-btn" data-src="uploads/projects/farm-abc-krishimitra-ai.png" data-alt="KrishiMitra AI Crop Yield Predictions &amp; Soil Intelligence" data-techs="Power BI,Python,DAX,Power Query,Excel">
               <img src="uploads/projects/farm-abc-krishimitra-ai.png" alt="KrishiMitra AI Thumbnail" class="modal-gallery-thumb">
               <span>KrishiMitra AI Analytics</span>
             </button>
@@ -1789,6 +1892,6 @@ FROM HourlyMetrics;</code></pre>
   <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
 
   <!-- JavaScript Application Bundle -->
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

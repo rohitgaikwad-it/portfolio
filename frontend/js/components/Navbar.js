@@ -18,9 +18,11 @@ export function Navbar({ isAdmin, onOpenAdmin }) {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#090E1A]/85 glass-panel">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <a href="#home" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center text-white font-display font-bold text-sm shadow-lg shadow-sky-500/20">
-            RG
-          </div>
+          <img
+            src="/uploads/profile-photo.jpg"
+            alt="Rohit Gaikwad"
+            className="w-9 h-9 rounded-xl object-cover object-[center_15%] ring-2 ring-sky-500/40 bg-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform"
+          />
           <div className="leading-tight">
             <div className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-sky-500 transition-colors">
               Rohit Gaikwad

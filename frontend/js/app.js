@@ -6,7 +6,7 @@ import { Navbar } from "./components/Navbar.js";
 import { Hero } from "./components/Hero.js";
 import { About } from "./components/About.js";
 import { Skills } from "./components/Skills.js";
-import { Projects } from "./components/Projects.js";
+import { Projects } from "./components/Projects.js?v=2";
 import { ResumeSection } from "./components/ResumeSection.js";
 import { Certifications } from "./components/Certifications.js";
 import { Contact } from "./components/Contact.js";

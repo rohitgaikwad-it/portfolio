@@ -1,6 +1,17 @@
 import React from "https://esm.sh/react@18.3.1";
 import { html, Icon } from "../icons.js";
-import { handleCardMouseMove, handleCardMouseLeave, useCountUp, HeroConstellation } from "../effects.js";
+import { handleCardMouseMove, handleCardMouseLeave, useCountUp, HeroConstellation } from "../effects.js?v=2";
+
+const HERO_STACK_BADGES = [
+  "Excel",
+  "Python",
+  "MySQL",
+  "Power BI",
+  "DAX",
+  "Dashboard Development",
+  "Power Query",
+  "Data Modeling",
+];
 
 export function Hero({ profile, stats, farmSummary }) {
   const projCount = useCountUp(stats.projectsCount, 800);
@@ -99,44 +110,77 @@ export function Hero({ profile, stats, farmSummary }) {
               onMouseLeave=${handleCardMouseLeave}
               className="dashboard-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/95 shadow-2xl shadow-slate-900/10 dark:shadow-black/40 p-5 sm:p-6 space-y-5"
             >
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-sky-500">
-                    Analytics Overview
+              <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="hero-avatar-frame shrink-0">
+                    <div className="hero-avatar-glow" aria-hidden="true"></div>
+                    <div className="hero-avatar-pulse" aria-hidden="true"></div>
+                    <div className="hero-avatar-beam-track" aria-hidden="true"></div>
+                    <img
+                      src="/uploads/profile-photo.jpg"
+                      alt=${profile.full_name}
+                      className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-[center_15%] bg-white shadow-lg"
+                    />
                   </div>
-                  <div className="font-display font-bold text-slate-900 dark:text-white text-base">
-                    Portfolio Snapshot
+                  <div className="min-w-0">
+                    <div className="text-xs font-mono uppercase tracking-wider text-sky-500">
+                      Analytics Overview
+                    </div>
+                    <div className="font-display font-bold text-slate-900 dark:text-white text-base sm:text-lg truncate">
+                      ${profile.full_name}
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                      Portfolio Snapshot
+                    </div>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono shrink-0">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                   DATA ANALYTICS
                 </span>
               </div>
 
+              <div className="hero-stack-marquee py-1">
+                <div className="hero-stack-track">
+                  ${[...HERO_STACK_BADGES, ...HERO_STACK_BADGES].map(
+                    (badge, idx) => html`
+                      <span
+                        key=${`${badge}-${idx}`}
+                        aria-hidden=${idx >= HERO_STACK_BADGES.length ? "true" : undefined}
+                        className=${`px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-[#0B1120] border border-sky-500/25 text-slate-700 dark:text-sky-300 whitespace-nowrap shrink-0 ${
+                          idx >= HERO_STACK_BADGES.length ? "hero-stack-dup" : ""
+                        }`}
+                      >
+                        ${badge}
+                      </span>
+                    `
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
+                <div className="animated-subframe rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 transition-colors">
                   <div className="text-xs text-slate-500 dark:text-slate-400">Projects Built</div>
                   <div className="font-display text-2xl font-bold text-sky-500 mt-1">
                     ${projCount}
                   </div>
                   <div className="text-[11px] font-mono text-slate-400 mt-0.5">BI, AI & Analytics</div>
                 </div>
-                <div className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40 transition-colors">
+                <div className="animated-subframe rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40 transition-colors">
                   <div className="text-xs text-slate-500 dark:text-slate-400">Internship</div>
                   <div className="font-display text-2xl font-bold text-emerald-500 mt-1">
                     ${internMonths} Mos
                   </div>
                   <div className="text-[11px] font-mono text-slate-400 mt-0.5">Knowletive Services</div>
                 </div>
-                <div className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/40 transition-colors">
+                <div className="animated-subframe rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/40 transition-colors">
                   <div className="text-xs text-slate-500 dark:text-slate-400">Technical Skills</div>
                   <div className="font-display text-2xl font-bold text-indigo-500 dark:text-indigo-400 mt-1">
                     ${skillCount}
                   </div>
                   <div className="text-[11px] font-mono text-slate-400 mt-0.5">Python, SQL, Power BI</div>
                 </div>
-                <div className="rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/40 transition-colors">
+                <div className="animated-subframe rounded-xl p-3.5 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/40 transition-colors">
                   <div className="text-xs text-slate-500 dark:text-slate-400">Certifications</div>
                   <div className="font-display text-2xl font-bold text-amber-500 mt-1">
                     ${certCount}
@@ -146,7 +190,7 @@ export function Hero({ profile, stats, farmSummary }) {
               </div>
 
               <!-- Workflow Pipeline -->
-              <div className="rounded-xl p-4 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+              <div className="animated-subframe rounded-xl p-4 bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 space-y-2.5">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
                   <span>CORE ANALYTICS WORKFLOW</span>
                   <span className="text-sky-500">ETL → BI</span>
@@ -168,7 +212,7 @@ export function Hero({ profile, stats, farmSummary }) {
 
               ${farmSummary?.available &&
               html`
-                <div className="flex items-center justify-between text-xs px-3 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+                <div className="animated-subframe flex items-center justify-between text-xs px-3 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
                   <span className="font-medium">Live Dataset Loaded: Farm Dashboard</span>
                   <span className="font-mono font-semibold">
                     ${farmSummary.summary.total_records} rows · ${farmSummary.summary.total_yield_kg.toLocaleString()} kg

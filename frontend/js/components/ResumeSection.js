@@ -1,6 +1,7 @@
 import React, { useState } from "https://esm.sh/react@18.3.1";
 import { html, Icon } from "../icons.js";
 import { api } from "../api.js";
+import { AnimatedProjectFrameDecor, AnimatedFrameCorners } from "../effects.js?v=2";
 
 export function ResumeSection({ resume, isAdmin, onOpenAdmin, onRefresh, onToast }) {
   const [uploading, setUploading] = useState(false);
@@ -72,7 +73,7 @@ export function ResumeSection({ resume, isAdmin, onOpenAdmin, onRefresh, onToast
           </div>
         </div>
 
-        <div className="reveal reveal-delay-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden shadow-sm">
+        <div className="reveal reveal-delay-1 animated-panel-frame rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-sm">
           <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-[#0D1322]">
             <div className="flex items-center gap-2.5">
               <${Icon} name="file-text" className="w-4 h-4 text-sky-500" />
@@ -102,12 +103,20 @@ export function ResumeSection({ resume, isAdmin, onOpenAdmin, onRefresh, onToast
 
           ${resume?.file_url
             ? html`
-                <div className="w-full h-[640px] bg-slate-200 dark:bg-slate-900">
-                  <iframe
-                    src=${`${resume.file_url}#view=FitH`}
-                    title="Rohit Gaikwad Resume Preview"
-                    className="w-full h-full border-0"
-                  ></iframe>
+                <div className="p-3 sm:p-4 bg-[#0B1120]">
+                  <div className="project-frame-outer">
+                    <${AnimatedProjectFrameDecor} />
+                    <div className="project-frame-inner">
+                      <div className="relative w-full h-[640px] bg-slate-200 dark:bg-slate-900">
+                        <iframe
+                          src=${`${resume.file_url}#view=FitH`}
+                          title="Rohit Gaikwad Resume Preview"
+                          className="w-full h-full border-0 relative z-10"
+                        ></iframe>
+                        <${AnimatedFrameCorners} />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               `
             : html`
